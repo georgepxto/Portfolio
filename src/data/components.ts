@@ -2,7 +2,7 @@ export type ComponentCategory = 'tema' | 'dados' | 'navegacao' | 'movimento';
 
 export type ComponentStatus = 'publicado' | 'em-breve';
 
-export type ComponentPreview = 'pull-cord' | 'github-activity' | 'glass-nav' | 'scroll-ring' | 'step-timeline' | 'dot-field';
+export type ComponentPreview = 'pull-cord' | 'github-activity' | 'glass-nav' | 'scroll-ring' | 'step-timeline' | 'dot-field' | 'copy-button';
 
 export interface ShowcaseComponent {
   tag: string;
@@ -74,6 +74,14 @@ export const components: ShowcaseComponent[] = [
     description: 'Fundo de pontos que reage ao cursor. Leve, em canvas, sem WebGL.',
     preview: 'dot-field',
     home: true,
+  },
+  {
+    tag: 'copy-button',
+    folder: 'copy-button',
+    category: 'movimento',
+    status: 'publicado',
+    description: 'Botão de copiar em que o ícone vira um check desenhado e o texto rola para confirmar.',
+    preview: 'copy-button',
   },
 ];
 

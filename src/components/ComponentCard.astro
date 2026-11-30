@@ -6,6 +6,7 @@ import PreviewGlass from './showcase/PreviewGlass.astro';
 import PreviewRing from './showcase/PreviewRing.astro';
 import PreviewSteps from './showcase/PreviewSteps.astro';
 import PreviewDots from './showcase/PreviewDots.astro';
+import PreviewCopy from './showcase/PreviewCopy.astro';
 import { categoryLabel, componentUrl, type ShowcaseComponent } from '../data/components';
 import type { ContributionWeek } from '../lib/github';
 
@@ -29,6 +30,7 @@ const published = component.status === 'publicado';
     {component.preview === 'scroll-ring' && <PreviewRing />}
     {component.preview === 'step-timeline' && <PreviewSteps />}
     {component.preview === 'dot-field' && <PreviewDots />}
+    {component.preview === 'copy-button' && <PreviewCopy />}
   </div>
   <div class="head">
     <h3 class="tag-name mono">&lt;{component.tag}&gt;</h3>

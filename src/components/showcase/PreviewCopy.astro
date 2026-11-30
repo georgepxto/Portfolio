@@ -1,0 +1,210 @@
+---
+import Copy from '@lucide/astro/icons/copy';
+
+const snippet =
+  '<script type="module" src="https://cdn.jsdelivr.net/gh/georgepxto/web-components@main/copy-button/dist/index.js"></script>';
+---
+
+<div class="pv-copy">
+  <button class="pill" type="button" aria-label="Copiar tag de instalação do copy-button" data-pv-copy={snippet}>
+    <span class="icon" aria-hidden="true">
+      <Copy class="sheets" />
+      <svg class="check" viewBox="0 0 24 24" focusable="false"><path d="m4 12 5 5L20 6" pathLength="1"></path></svg>
+    </span>
+    <span class="roll" aria-hidden="true">
+      <span class="line idle">Copiar tag</span>
+      <span class="line done">Copiado</span>
+    </span>
+  </button>
+  <p class="hint mono">clique para copiar a instalação</p>
+  <span class="visually-hidden" role="status" data-pv-copy-status></span>
+</div>
+
+<style>
+  .pv-copy {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .hint {
+    font-size: 12px;
+    text-align: center;
+    color: var(--text-faint);
+  }
+
+  .pill {
+    --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 0 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow:
+      0 1px 2px rgb(0 0 0 / 0.14),
+      0 6px 18px rgb(0 0 0 / 0.08);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      scale 0.3s var(--spring),
+      color 0.3s ease,
+      border-color 0.3s ease,
+      opacity 0.15s ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pill:hover {
+      opacity: 0.9;
+    }
+  }
+
+  .pill:active {
+    scale: 0.95;
+    transition-duration: 0.1s;
+  }
+
+  .pill[data-copied] {
+    border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+    color: var(--accent);
+  }
+
+  .icon {
+    display: grid;
+    flex: none;
+  }
+
+  .icon :global(svg) {
+    grid-area: 1 / 1;
+    width: 17px;
+    height: 17px;
+  }
+
+  .icon :global(.sheets) {
+    transition:
+      scale 0.35s var(--spring),
+      opacity 0.2s ease;
+  }
+
+  .check {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+      opacity 0.1s linear 0.1s;
+  }
+
+  .pill[data-copied] .icon :global(.sheets) {
+    scale: 0.4;
+    opacity: 0;
+  }
+
+  .pill[data-copied] .check {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .roll {
+    display: grid;
+    overflow: hidden;
+    text-align: start;
+  }
+
+  .line {
+    grid-area: 1 / 1;
+    transition:
+      translate 0.4s var(--spring),
+      opacity 0.25s ease;
+  }
+
+  .done {
+    translate: 0 110%;
+    opacity: 0;
+  }
+
+  .pill[data-copied] .idle {
+    translate: 0 -110%;
+    opacity: 0;
+  }
+
+  .pill[data-copied] .done {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .pill {
+    pointer-events: none;
+  }
+
+  :global(html:not(.js)) .hint {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pill,
+    .icon :global(.sheets),
+    .check,
+    .line {
+      transition: none;
+    }
+
+    .pill:active {
+      scale: none;
+    }
+  }
+</style>
+
+<script>
+  import { onPage } from '../../scripts/page';
+
+  onPage((signal) => {
+    const button = document.querySelector<HTMLButtonElement>('[data-pv-copy]');
+    const status = document.querySelector<HTMLElement>('[data-pv-copy-status]');
+    if (!button || !status) return;
+    let timer = 0;
+
+    button.addEventListener(
+      'click',
+      async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(button.dataset.pvCopy ?? '');
+        } catch {
+          copied = false;
+        }
+        if (signal.aborted) return;
+        button.toggleAttribute('data-copied', copied);
+        status.textContent = copied ? 'Tag copiada' : 'Não foi possível copiar';
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.removeAttribute('data-copied');
+          status.textContent = '';
+        }, 1600);
+      },
+      { signal },
+    );
+
+    return () => window.clearTimeout(timer);
+  });
+</script>
