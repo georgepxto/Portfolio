@@ -6,10 +6,9 @@ import MapPin from '@lucide/astro/icons/map-pin';
 import Mail from '@lucide/astro/icons/mail';
 import Clock from '@lucide/astro/icons/clock';
 import MessageCircle from '@lucide/astro/icons/message-circle';
-import Copy from '@lucide/astro/icons/copy';
-import Check from '@lucide/astro/icons/check';
 import { siInstagram } from 'simple-icons';
 import LocalClock from './LocalClock.astro';
+import CopyButton from './CopyButton.astro';
 import DotField from './DotField.astro';
 import { linkedinIcon } from '../config/brand-icons';
 import { emailUrl, formatPhone, fullName, site, whatsappNumber, whatsappUrl } from '../config/site';
@@ -114,22 +113,14 @@ const socials = [
           <span class="icon-box"><Mail aria-hidden="true" /></span>
           <a class="text link" href={emailUrl}>{site.email}</a>
         </span>
-        <button class="copy mono" type="button" aria-label="Copiar e-mail" data-copy={site.email} data-done="E-mail copiado">
-          <Copy class="icon-copy" aria-hidden="true" />
-          <Check class="icon-check" aria-hidden="true" />
-          <span class="copy-label" aria-hidden="true">copiar</span>
-        </button>
+        <CopyButton value={site.email} label="Copiar e-mail" done="E-mail copiado" />
       </li>
       <li class="row">
         <span class="cell">
           <span class="icon-box"><MessageCircle aria-hidden="true" /></span>
           <a class="text link" href={whatsappUrl} target="_blank" rel="noopener">{phone}</a>
         </span>
-        <button class="copy mono" type="button" aria-label="Copiar número" data-copy={`+55 ${phone}`} data-done="Número copiado">
-          <Copy class="icon-copy" aria-hidden="true" />
-          <Check class="icon-check" aria-hidden="true" />
-          <span class="copy-label" aria-hidden="true">copiar</span>
-        </button>
+        <CopyButton value={`+55 ${phone}`} label="Copiar número" done="Número copiado" />
       </li>
     </ul>
   </div>
@@ -414,52 +405,6 @@ const socials = [
     text-decoration-color: currentColor;
   }
 
-  .copy {
-    flex: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 32px;
-    padding: 0 10px;
-    border: 1px solid var(--border-strong);
-    border-radius: 999px;
-    background: transparent;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: color 0.15s ease, border-color 0.15s ease;
-  }
-
-  .copy:hover {
-    border-color: var(--text-faint);
-    color: var(--text);
-  }
-
-  .copy :global(svg) {
-    width: 13px;
-    height: 13px;
-  }
-
-  .copy :global(.icon-check),
-  .copy[data-copied] :global(.icon-copy) {
-    display: none;
-  }
-
-  .copy[data-copied] {
-    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
-    color: var(--accent);
-  }
-
-  .copy[data-copied] :global(.icon-check) {
-    display: block;
-  }
-
-  :global(html:not(.js)) .copy {
-    display: none;
-  }
-
   @media (max-width: 1000px) {
     .layout {
       grid-template-columns: minmax(0, 1fr);
@@ -505,7 +450,6 @@ const socials = [
 
     document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
       let timer = 0;
-      const label = button.querySelector<HTMLElement>('.copy-label');
 
       button.addEventListener(
         'click',
@@ -516,15 +460,13 @@ const socials = [
             return;
           }
           button.dataset.copied = '';
-          if (label) label.textContent = 'copiado';
           if (status) status.textContent = button.dataset.done ?? '';
           window.clearTimeout(timer);
           timers.delete(timer);
           timer = window.setTimeout(() => {
             delete button.dataset.copied;
-            if (label) label.textContent = 'copiar';
             if (status) status.textContent = '';
-          }, 1500);
+          }, 1600);
           timers.add(timer);
         },
         { signal },

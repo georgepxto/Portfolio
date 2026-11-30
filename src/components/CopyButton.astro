@@ -1,0 +1,165 @@
+---
+import Copy from '@lucide/astro/icons/copy';
+
+interface Props {
+  value: string;
+  label: string;
+  done: string;
+}
+
+const { value, label, done } = Astro.props;
+---
+
+<button class="copy mono" type="button" aria-label={label} data-copy={value} data-done={done}>
+  <span class="icon" aria-hidden="true">
+    <Copy class="sheets" />
+    <svg class="check" viewBox="0 0 24 24" focusable="false"><path d="m4 12 5 5L20 6" pathLength="1" /></svg>
+  </span>
+  <span class="roll" aria-hidden="true">
+    <span class="line idle">copiar</span>
+    <span class="line done">copiado</span>
+  </span>
+</button>
+
+<style>
+  .copy {
+    --spring: cubic-bezier(0.3, 1.45, 0.5, 1);
+    position: relative;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      scale 0.3s var(--spring),
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .copy::after {
+    content: '';
+    position: absolute;
+    inset: -6px 0;
+  }
+
+  .copy:hover {
+    border-color: var(--text-faint);
+    color: var(--text);
+  }
+
+  .copy:active {
+    scale: 0.95;
+    transition-duration: 0.1s;
+  }
+
+  .copy[data-copied] {
+    border-color: color-mix(in oklab, var(--accent) 50%, transparent);
+    color: var(--accent);
+  }
+
+  .icon {
+    display: grid;
+    flex: none;
+  }
+
+  .icon :global(svg) {
+    grid-area: 1 / 1;
+    width: 13px;
+    height: 13px;
+  }
+
+  .icon :global(.sheets) {
+    transition:
+      scale 0.35s var(--spring),
+      opacity 0.2s ease;
+  }
+
+  .check {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0;
+    transition:
+      stroke-dashoffset 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
+      opacity 0.1s linear 0.1s;
+  }
+
+  .copy[data-copied] .icon :global(.sheets) {
+    scale: 0.4;
+    opacity: 0;
+  }
+
+  .copy[data-copied] .check {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+
+  .roll {
+    display: grid;
+    width: calc(6 * (1ch + 0.06em));
+    overflow: hidden;
+    text-align: start;
+    transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .copy[data-copied] .roll {
+    width: calc(7 * (1ch + 0.06em));
+  }
+
+  .line {
+    grid-area: 1 / 1;
+    transition:
+      translate 0.4s var(--spring),
+      opacity 0.25s ease;
+  }
+
+  .done {
+    translate: 0 110%;
+    opacity: 0;
+  }
+
+  .copy[data-copied] .idle {
+    translate: 0 -110%;
+    opacity: 0;
+  }
+
+  .copy[data-copied] .done {
+    translate: 0 0;
+    opacity: 1;
+  }
+
+  :global(html:not(.js)) .copy {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .copy,
+    .icon :global(.sheets),
+    .check,
+    .roll,
+    .line {
+      transition: none;
+    }
+
+    .copy:active {
+      scale: none;
+    }
+  }
+</style>
