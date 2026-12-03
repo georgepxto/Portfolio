@@ -1,20 +1,24 @@
 ---
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Section from './Section.astro';
-import { emailUrl, formatPhone, githubUrl, site, whatsappNumber, whatsappUrl } from '../config/site';
+import { emailUrl, formatPhone, githubUrl, site, whatsappNumber, whatsappUrlWith } from '../config/site';
+import { useTranslations } from '../i18n/ui';
 
-const firstLine = ['Tem', 'um', 'projeto?'];
-const accentLine = ['Vamos', 'conversar.'];
+const { t } = useTranslations(Astro.url);
+const copy = t.home.contact;
+const id = t.ids.contact;
+const whatsappUrl = whatsappUrlWith(t.whatsappMessage);
+const { firstLine, accentLine } = copy;
 
 const channels = [
   { label: 'WhatsApp', value: formatPhone(whatsappNumber || site.whatsapp), href: whatsappUrl, external: true },
-  { label: 'E-mail', value: site.email, href: emailUrl, external: false },
+  { label: copy.email, value: site.email, href: emailUrl, external: false },
   { label: 'GitHub', value: `github.com/${site.github}`, href: githubUrl, external: true },
 ];
 ---
 
-<Section id="contato" number="09" label="Contato" info="Resposta em até 1 dia útil" class="contact">
-  <h2 id="contato-titulo" data-words>
+<Section id={id} number="09" label={copy.label} info={copy.info} class="contact">
+  <h2 id={`${id}-titulo`} data-words>
     {
       firstLine.map((word, index) => (
         <>
@@ -37,11 +41,11 @@ const channels = [
 
   <div class="grid">
     <div class="primary" data-reveal>
-      <p class="label mono">E-mail</p>
+      <p class="label mono">{copy.email}</p>
       <a class="email" href={emailUrl}>{site.email}</a>
       <div>
         <a class="button button-primary button-lg" href={whatsappUrl} target="_blank" rel="noopener">
-          Chamar no WhatsApp
+          {copy.whatsapp}
           <ArrowUpRight aria-hidden="true" />
         </a>
       </div>

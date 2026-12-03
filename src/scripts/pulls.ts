@@ -1,3 +1,5 @@
+import { pageLang } from '../i18n/client';
+
 const ENDPOINT = '/api/pulls';
 const REFRESH = 30_000;
 const LIVE_REFRESH = 3_000;
@@ -10,7 +12,6 @@ const PENDING_TTL = 600_000;
 const STORAGE_KEY = 'pulls';
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 
-const format = new Intl.NumberFormat('pt-BR');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const toInt = (value: unknown) => (typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : 0);
@@ -53,7 +54,7 @@ const render = (animate: boolean) => {
 
     const value = element.querySelector<HTMLElement>('[data-pulls-value]');
     const unit = element.querySelector<HTMLElement>('[data-pulls-unit]');
-    const text = format.format(count);
+    const text = new Intl.NumberFormat(pageLang()).format(count);
 
     if (unit) unit.textContent = (count === 1 ? unit.dataset.one : unit.dataset.other) ?? unit.textContent;
     if (!value || value.textContent === text) return;

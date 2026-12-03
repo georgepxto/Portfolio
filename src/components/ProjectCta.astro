@@ -1,14 +1,17 @@
 ---
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import { whatsappUrl } from '../config/site';
+import { whatsappUrlWith } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
 ---
 
 <aside class="cta" aria-labelledby="cta-titulo" data-project-cta>
-  <p class="kicker mono">Orçamento sem custo</p>
+  <p class="kicker mono">{t.cta.kicker}</p>
   <div class="content">
-    <p id="cta-titulo" class="title">O próximo sistema pode ser o seu.</p>
-    <a class="link" href={whatsappUrl} target="_blank" rel="noopener">
-      Conversar no WhatsApp
+    <p id="cta-titulo" class="title">{t.cta.title}</p>
+    <a class="link" href={whatsappUrlWith(t.whatsappMessage)} target="_blank" rel="noopener">
+      {t.cta.link}
       <ArrowUpRight aria-hidden="true" />
     </a>
   </div>

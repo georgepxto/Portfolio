@@ -1,3 +1,5 @@
+import type { Locale } from '../i18n/locales';
+
 export interface BeforeAfter {
   project: string;
   kind: string;
@@ -7,29 +9,57 @@ export interface BeforeAfter {
   slug: string;
 }
 
-export const beforeAfter: BeforeAfter[] = [
-  {
-    project: 'Escalas e folgas',
-    kind: 'App interno de RH',
-    before: 'A escala do mês saía numa planilha enviada pelo WhatsApp.',
-    after: 'Cada colaborador prevê o seu mês, vê as férias e pede folga ou troca de horário pelo app.',
-    stack: ['React 19', 'TypeScript', 'Hono', 'MariaDB', 'PWA'],
-    slug: 'escalas-e-folgas',
-  },
-  {
-    project: 'TakeOne',
-    kind: 'CRM para audiovisual',
-    before: 'Clientes, pacotes, agenda e pagamentos espalhados em planilhas e no WhatsApp.',
-    after: 'Clientes, pacotes, valores, gravações, entregas e pagamentos num lugar só.',
-    stack: ['React 19', 'Vite', 'Supabase', 'Google Calendar'],
-    slug: 'takeone',
-  },
-  {
-    project: 'Lunna Pijama',
-    kind: 'Site da marca',
-    before: 'A marca só existia no Instagram.',
-    after: 'Um site com a identidade da loja que leva a cliente das fotos dos pijamas direto para a conversa no WhatsApp.',
-    stack: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'SEO local'],
-    slug: 'lunna-pijama',
-  },
-];
+export const beforeAfter: Record<Locale, BeforeAfter[]> = {
+  pt: [
+    {
+      project: 'Escalas e folgas',
+      kind: 'App interno de RH',
+      before: 'A escala do mês saía numa planilha enviada pelo WhatsApp.',
+      after: 'Cada colaborador prevê o seu mês, vê as férias e pede folga ou troca de horário pelo app.',
+      stack: ['React 19', 'TypeScript', 'Hono', 'MariaDB', 'PWA'],
+      slug: 'escalas-e-folgas',
+    },
+    {
+      project: 'TakeOne',
+      kind: 'CRM para audiovisual',
+      before: 'Clientes, pacotes, agenda e pagamentos espalhados em planilhas e no WhatsApp.',
+      after: 'Clientes, pacotes, valores, gravações, entregas e pagamentos num lugar só.',
+      stack: ['React 19', 'Vite', 'Supabase', 'Google Calendar'],
+      slug: 'takeone',
+    },
+    {
+      project: 'Lunna Pijama',
+      kind: 'Site da marca',
+      before: 'A marca só existia no Instagram.',
+      after: 'Um site com a identidade da loja que leva a cliente das fotos dos pijamas direto para a conversa no WhatsApp.',
+      stack: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'SEO local'],
+      slug: 'lunna-pijama',
+    },
+  ],
+  en: [
+    {
+      project: 'Shifts and days off',
+      kind: 'Internal HR app',
+      before: "The month's schedule came out as a spreadsheet sent over WhatsApp.",
+      after: 'Each employee can plan their month, see vacations and request a day off or a shift swap in the app.',
+      stack: ['React 19', 'TypeScript', 'Hono', 'MariaDB', 'PWA'],
+      slug: 'escalas-e-folgas',
+    },
+    {
+      project: 'TakeOne',
+      kind: 'CRM for video production',
+      before: 'Clients, packages, schedule and payments scattered across spreadsheets and WhatsApp.',
+      after: 'Clients, packages, prices, shoots, deliveries and payments all in one place.',
+      stack: ['React 19', 'Vite', 'Supabase', 'Google Calendar'],
+      slug: 'takeone',
+    },
+    {
+      project: 'Lunna Pijama',
+      kind: 'Brand website',
+      before: 'The brand only existed on Instagram.',
+      after: "A website with the store's identity that takes customers from the pajama photos straight to a WhatsApp chat.",
+      stack: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Local SEO'],
+      slug: 'lunna-pijama',
+    },
+  ],
+};

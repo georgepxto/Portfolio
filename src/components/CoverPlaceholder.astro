@@ -1,12 +1,15 @@
 ---
+import { useTranslations } from '../i18n/ui';
+
 interface Props {
   label?: string;
 }
 
-const { label = '[PRINT DO PROJETO]' } = Astro.props;
+const { t } = useTranslations(Astro.url);
+const { label = t.project.placeholder } = Astro.props;
 ---
 
-<div class="placeholder mono" role="img" aria-label="Imagem do projeto ainda não disponível">
+<div class="placeholder mono" role="img" aria-label={t.project.placeholderLabel}>
   <span aria-hidden="true">{label}</span>
 </div>
 

@@ -1,14 +1,21 @@
+---
+import { useTranslations } from '../../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
+const copy = t.previews;
+---
+
 <div class="pv-cord" data-pv-cord>
   <div class="scene scene-dark">
-    <p class="title">Acenda a luz.</p>
-    <p class="hint mono">clique na cordinha</p>
+    <p class="title">{copy.cordOn}</p>
+    <p class="hint mono">{copy.cordHint}</p>
   </div>
   <div class="scene scene-light" aria-hidden="true">
-    <p class="title">Apague a luz.</p>
-    <p class="hint mono">clique na cordinha</p>
+    <p class="title">{copy.cordOff}</p>
+    <p class="hint mono">{copy.cordHint}</p>
   </div>
   <span class="mount" aria-hidden="true"></span>
-  <button class="cord" type="button" aria-pressed="false" aria-label="Acender a luz da prévia" data-pv-cord-button>
+  <button class="cord" type="button" aria-pressed="false" aria-label={copy.cordLabelOn} data-label-on={copy.cordLabelOn} data-label-off={copy.cordLabelOff} data-pv-cord-button>
     <span class="line" data-pv-cord-line></span>
     <span class="pill" data-pv-cord-pill><span class="dot"></span></span>
   </button>
@@ -188,7 +195,7 @@
           const on = !root.hasAttribute('data-on');
           root.toggleAttribute('data-on', on);
           button.setAttribute('aria-pressed', String(on));
-          button.setAttribute('aria-label', on ? 'Apagar a luz da prévia' : 'Acender a luz da prévia');
+          button.setAttribute('aria-label', (on ? button.dataset.labelOff : button.dataset.labelOn) ?? '');
           root.querySelector('.scene-dark')?.setAttribute('aria-hidden', String(on));
           root.querySelector('.scene-light')?.setAttribute('aria-hidden', String(!on));
 

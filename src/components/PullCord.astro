@@ -1,3 +1,9 @@
+---
+import { useTranslations } from '../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
+---
+
 <div class="pull-cord is-hinting" data-pull-cord>
   <div class="sway">
     <div class="swing" data-cord-swing>
@@ -7,7 +13,7 @@
         type="button"
         role="switch"
         aria-checked="false"
-        aria-label="Modo claro"
+        aria-label={t.cord.label}
         data-cord-handle
       >
         <span class="tail" aria-hidden="true"></span>
@@ -15,8 +21,8 @@
           <span class="dot"></span>
         </span>
         <span class="hint mono" aria-hidden="true">
-          <span class="hint-on">puxe para acender</span>
-          <span class="hint-off">puxe para apagar</span>
+          <span class="hint-on">{t.cord.hintOn}</span>
+          <span class="hint-off">{t.cord.hintOff}</span>
         </span>
       </button>
     </div>

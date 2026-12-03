@@ -2,19 +2,21 @@
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import { padIndex } from '../lib/projects';
 import type { Service } from '../data/services';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   items: Service[];
 }
 
 const { items } = Astro.props;
+const { t } = useTranslations(Astro.url);
 ---
 
 <ul class="services" role="list" data-reveal>
   {
     items.map((service, index) => (
       <li class="service card">
-        <p class="kicker mono">Serviço · {padIndex(index + 1)}</p>
+        <p class="kicker mono">{t.home.services.kicker} · {padIndex(index + 1)}</p>
         <h3>{service.title}</h3>
         <p class="description">{service.description}</p>
         <a class="example mono" href={service.href}>

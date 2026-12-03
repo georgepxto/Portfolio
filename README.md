@@ -21,7 +21,8 @@ Copie `.env.example` para `.env` e preencha:
 
 - Dados pessoais e links: `src/config/site.ts`
 - Repositório usado na contagem de atualizações: `site.repo` em `src/config/site.ts`
-- Projetos e estudos de caso: `src/content/projects/*.md` (capas em `src/assets/projects/`)
+- Projetos e estudos de caso: `src/content/projects/pt/*.md` e `src/content/projects/en/*.md`, um arquivo por idioma com o mesmo `slug` (capas em `src/assets/projects/`)
+- Textos da interface em português e inglês: `src/i18n/ui.ts`; rotas por idioma em `src/i18n/locales.ts` (PT em `/`, EN em `/en/`)
 - Laboratório, serviços e stack: `src/data/`
 - Foto da seção Sobre: salve como `src/assets/photo.jpg` (ou .png/.webp)
 - Tokens de design: `src/styles/global.css`

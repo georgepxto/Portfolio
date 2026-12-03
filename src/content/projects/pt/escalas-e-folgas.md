@@ -16,7 +16,7 @@ stack:
   - MariaDB
   - PWA
 summary: App de escalas e folgas pedido pela RH para substituir a planilha mensal enviada pelo WhatsApp. Cada colaborador consegue prever o seu mês, ver as férias e pedir folga ou troca de horário, com tudo marcado no sistema.
-cover: ../../assets/projects/escalas-e-folgas.png
+cover: ../../../assets/projects/escalas-e-folgas.png
 video: ''
 ---
 
@@ -40,29 +40,29 @@ Daqui para frente, quem tem escala fixa, como a 12x36, consegue ver os próximos
 
 Na tela inicial, o colaborador vê o turno de hoje, a próxima folga, a semana inteira e os seus pedidos.
 
-![Tela inicial do colaborador com o plantão de hoje, a próxima folga, a semana e os pedidos em aberto](../../assets/projects/escalas-e-folgas/inicio.png)
+![Tela inicial do colaborador com o plantão de hoje, a próxima folga, a semana e os pedidos em aberto](../../../assets/projects/escalas-e-folgas/inicio.png)
 
 Quem tem escala fixa já vê os meses seguintes, calculados pela regra da escala e com as férias lançadas, antes mesmo de a RH publicar o mês.
 
-![Calendário de outubro marcado como previsão, com os plantões, as folgas e os dias de férias do colaborador](../../assets/projects/escalas-e-folgas/escala.png)
+![Calendário de outubro marcado como previsão, com os plantões, as folgas e os dias de férias do colaborador](../../../assets/projects/escalas-e-folgas/escala.png)
 
 Para pedir folga, entrar mais cedo ou mudar a pausa, o calendário mostra só os dias que podem ser escolhidos.
 
-![Formulário de novo pedido com os tipos folga, entrar mais cedo e alterar pausa, e o calendário com os dias disponíveis](../../assets/projects/escalas-e-folgas/pedido.png)
+![Formulário de novo pedido com os tipos folga, entrar mais cedo e alterar pausa, e o calendário com os dias disponíveis](../../../assets/projects/escalas-e-folgas/pedido.png)
 
 No celular, a navegação fica numa barra embaixo da tela.
 
-![Tela inicial e calendário do mês no celular, lado a lado](../../assets/projects/escalas-e-folgas/celular.png)
+![Tela inicial e calendário do mês no celular, lado a lado](../../../assets/projects/escalas-e-folgas/celular.png)
 
 ### Para a RH
 
 No Quadro de escala, a RH vê o mês inteiro de uma cidade, com as folgas de cada pessoa, o limite de folgas por dia e os alertas.
 
-![Quadro de escala do mês com as folgas de cada colaborador, agrupadas por tipo de escala](../../assets/projects/escalas-e-folgas/quadro.png)
+![Quadro de escala do mês com as folgas de cada colaborador, agrupadas por tipo de escala](../../../assets/projects/escalas-e-folgas/quadro.png)
 
 Antes de aprovar um pedido, a RH vê quantas pessoas trabalham e quantas folgam no dia pedido e nos dias ao lado.
 
-![Detalhe de um pedido de folga com a cobertura do dia e os botões para aprovar, recusar ou sugerir outra data](../../assets/projects/escalas-e-folgas/solicitacao.png)
+![Detalhe de um pedido de folga com a cobertura do dia e os botões para aprovar, recusar ou sugerir outra data](../../../assets/projects/escalas-e-folgas/solicitacao.png)
 
 Telas com dados fictícios do ambiente de demonstração.
 

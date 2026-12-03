@@ -11,13 +11,17 @@ import LocalClock from './LocalClock.astro';
 import CopyButton from './CopyButton.astro';
 import DotField from './DotField.astro';
 import { linkedinIcon } from '../config/brand-icons';
-import { emailUrl, formatPhone, fullName, site, whatsappNumber, whatsappUrl } from '../config/site';
+import { emailUrl, formatPhone, fullName, site, whatsappNumber, whatsappUrlWith } from '../config/site';
+import { useTranslations } from '../i18n/ui';
 
 const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photo.{jpg,jpeg,png,webp,avif}', {
   eager: true,
 });
 const photo = Object.values(photos)[0]?.default;
 
+const { t } = useTranslations(Astro.url);
+const copy = t.hero;
+const whatsappUrl = whatsappUrlWith(t.whatsappMessage);
 const phone = formatPhone(whatsappNumber || site.whatsapp);
 const year = new Date().getFullYear();
 
@@ -27,7 +31,7 @@ const socials = [
 ].filter((social) => social.href);
 ---
 
-<section id="topo" class="hero" aria-labelledby="hero-title">
+<section id={t.ids.top} class="hero" aria-labelledby="hero-title">
   <div class="hero-fallback" aria-hidden="true"></div>
   <DotField
     class="hero-dots"
@@ -37,7 +41,7 @@ const socials = [
     avoid=".hero .eyebrow, .hero .roles span, .hero h1, .hero .claim, .hero .actions > *, .hero .avatar, .hero .info"
   />
 
-  <p class="eyebrow mono">Portfólio / {year} · {site.city}, {site.state} · Brasil</p>
+  <p class="eyebrow mono">{copy.eyebrow} / {year} · {site.city}, {site.state} · {t.country}</p>
 
   <div class="layout">
     <div class="identity">
@@ -47,7 +51,7 @@ const socials = [
             <Image
               class="avatar"
               src={photo}
-              alt={`Foto de ${fullName}`}
+              alt={copy.photoAlt(fullName)}
               width={168}
               height={168}
               densities={[1, 2]}
@@ -62,29 +66,29 @@ const socials = [
           )
         }
         <p class="roles mono">
-          <span class="role">{site.role}</span>
-          <span>Sistemas e sites para empresas</span>
+          <span class="role">{t.role}</span>
+          <span>{copy.tagline}</span>
         </p>
       </div>
 
       <h1 id="hero-title" data-hero="line">{site.name}<br />{site.surname}</h1>
-      <p class="claim" data-hero="line2">Sistemas e sites que vão para produção.</p>
+      <p class="claim" data-hero="line2">{copy.claim}</p>
 
       <div class="actions" data-hero="cta">
         <a class="button button-primary button-lg" href={whatsappUrl} target="_blank" rel="noopener">
-          Pedir orçamento no WhatsApp
+          {t.quoteOnWhatsapp}
           <ArrowUpRight aria-hidden="true" />
         </a>
         <p class="status mono">
           <span class="status-dot" aria-hidden="true"></span>
-          Disponível para novos projetos
+          {t.available}
         </p>
         {
           socials.length > 0 && (
             <ul class="socials" role="list">
               {socials.map((social) => (
                 <li>
-                  <a class="social" href={social.href} target="_blank" rel="noopener" aria-label={`${social.label} de ${fullName}`}>
+                  <a class="social" href={social.href} target="_blank" rel="noopener" aria-label={copy.social(social.label, fullName)}>
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
                       <path d={social.path} />
                     </svg>
@@ -113,14 +117,14 @@ const socials = [
           <span class="icon-box"><Mail aria-hidden="true" /></span>
           <a class="text link" href={emailUrl}>{site.email}</a>
         </span>
-        <CopyButton value={site.email} label="Copiar e-mail" done="E-mail copiado" />
+        <CopyButton value={site.email} label={copy.copyEmail} done={copy.emailCopied} />
       </li>
       <li class="row">
         <span class="cell">
           <span class="icon-box"><MessageCircle aria-hidden="true" /></span>
           <a class="text link" href={whatsappUrl} target="_blank" rel="noopener">{phone}</a>
         </span>
-        <CopyButton value={`+55 ${phone}`} label="Copiar número" done="Número copiado" />
+        <CopyButton value={`+55 ${phone}`} label={copy.copyPhone} done={copy.phoneCopied} />
       </li>
     </ul>
   </div>

@@ -1,22 +1,25 @@
 ---
 import Copy from '@lucide/astro/icons/copy';
+import { useTranslations } from '../../i18n/ui';
 
+const { t } = useTranslations(Astro.url);
+const copy = t.previews;
 const snippet =
   '<script type="module" src="https://cdn.jsdelivr.net/gh/georgepxto/web-components@main/copy-button/dist/index.js"></script>';
 ---
 
 <div class="pv-copy">
-  <button class="pill" type="button" aria-label="Copiar tag de instalação do copy-button" data-pv-copy={snippet}>
+  <button class="pill" type="button" aria-label={copy.copyLabel} data-pv-copy={snippet} data-success={copy.copySuccess} data-error={copy.copyError}>
     <span class="icon" aria-hidden="true">
       <Copy class="sheets" />
       <svg class="check" viewBox="0 0 24 24" focusable="false"><path d="m4 12 5 5L20 6" pathLength="1"></path></svg>
     </span>
     <span class="roll" aria-hidden="true">
-      <span class="line idle">Copiar tag</span>
-      <span class="line done">Copiado</span>
+      <span class="line idle">{copy.copyIdle}</span>
+      <span class="line done">{copy.copyDone}</span>
     </span>
   </button>
-  <p class="hint mono">clique para copiar a instalação</p>
+  <p class="hint mono">{copy.copyHint}</p>
   <span class="visually-hidden" role="status" data-pv-copy-status></span>
 </div>
 
@@ -195,7 +198,7 @@ const snippet =
         }
         if (signal.aborted) return;
         button.toggleAttribute('data-copied', copied);
-        status.textContent = copied ? 'Tag copiada' : 'Não foi possível copiar';
+        status.textContent = (copied ? button.dataset.success : button.dataset.error) ?? '';
         window.clearTimeout(timer);
         timer = window.setTimeout(() => {
           button.removeAttribute('data-copied');

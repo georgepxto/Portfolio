@@ -15,7 +15,7 @@ stack:
   - Supabase
   - Google Calendar
 summary: CRM para filmmakers e produtoras audiovisuais. Reúne clientes, pacotes, valores, agenda de gravações, entregas e pagamentos num lugar só, no lugar de planilhas e WhatsApp.
-cover: ../../assets/projects/takeone.png
+cover: ../../../assets/projects/takeone.png
 video: ''
 ---
 
@@ -36,19 +36,19 @@ O dashboard mostra o previsto do mês, as gravações da semana, os alertas de p
 
 Em Clientes & Pacotes, cada cliente tem o histórico de pacotes, o progresso dos vídeos e um moodboard de referências.
 
-![Detalhe de um cliente com o pacote ativo, os vídeos editados, entregues e postados e as referências visuais](../../assets/projects/takeone/clientes.png)
+![Detalhe de um cliente com o pacote ativo, os vídeos editados, entregues e postados e as referências visuais](../../../assets/projects/takeone/clientes.png)
 
 O calendário reúne as gravações do mês, com o status de cada uma, e pode ser ligado ao Google Calendar.
 
-![Calendário de novembro com as gravações de cada cliente marcadas por status](../../assets/projects/takeone/calendario.png)
+![Calendário de novembro com as gravações de cada cliente marcadas por status](../../../assets/projects/takeone/calendario.png)
 
 O pipeline de produção acompanha cada vídeo da edição até a publicação e marca o que está atrasado.
 
-![Pipeline de produção com os vídeos, o cliente, o status de cada um e a data prevista](../../assets/projects/takeone/pipeline.png)
+![Pipeline de produção com os vídeos, o cliente, o status de cada um e a data prevista](../../../assets/projects/takeone/pipeline.png)
 
 Em Pagamentos, o filmmaker vê o previsto, o recebido e o que falta receber, com o histórico de cada contrato.
 
-![Tela de pagamentos com o previsto do mês, o recebido, o valor a receber e os contratos ativos](../../assets/projects/takeone/pagamentos.png)
+![Tela de pagamentos com o previsto do mês, o recebido, o valor a receber e os contratos ativos](../../../assets/projects/takeone/pagamentos.png)
 
 Telas com dados fictícios de uma conta de demonstração.
 

@@ -1,10 +1,13 @@
 ---
 import { marquee } from '../data/stack';
+import { useTranslations } from '../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
 ---
 
 <div class="marquee" data-marquee>
   <div class="track">
-    <ul class="items" role="list" aria-label="Ferramentas da stack">
+    <ul class="items" role="list" aria-label={t.home.stack.marquee}>
       {marquee.map((item) => <li class="item mono">{item}</li>)}
     </ul>
     {

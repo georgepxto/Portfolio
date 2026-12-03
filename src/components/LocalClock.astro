@@ -1,9 +1,12 @@
 ---
+import { useTranslations } from '../i18n/ui';
+
 interface Props {
   note?: string;
 }
 
 const { note } = Astro.props;
+const { locale } = useTranslations(Astro.url);
 ---
 
 <span class="clock-wrap">
@@ -15,7 +18,7 @@ const { note } = Astro.props;
       ) : (
         <>
           <span class="clock-diff clock-long" data-clock-diff>
-            // horário de Brasília (UTC−3)
+            {locale === 'en' ? '// Brasília time (UTC−3)' : '// horário de Brasília (UTC−3)'}
           </span>
           <span class="clock-diff clock-short" data-clock-short>
             // UTC−3
@@ -66,6 +69,7 @@ const { note } = Astro.props;
 
 <script>
   import { onPage } from '../scripts/page';
+  import { pageLocale } from '../i18n/client';
 
   const zone = 'America/Fortaleza';
   const clockFormat = new Intl.DateTimeFormat('pt-BR', { hour: '2-digit', minute: '2-digit', timeZone: zone });
@@ -94,13 +98,25 @@ const { note } = Astro.props;
     return rest ? `${hours}h${String(rest).padStart(2, '0')}` : `${hours}h`;
   }
 
-  function describe(date: Date): [string, string] {
+  const notes = {
+    pt: {
+      same: ['// mesmo horário que você', '// mesmo horário'],
+      behind: (gap: string) => [`// ${gap} atrás de você`, `// ${gap} atrás`],
+      ahead: (gap: string) => [`// ${gap} à frente de você`, `// ${gap} à frente`],
+    },
+    en: {
+      same: ['// same time as you', '// same time'],
+      behind: (gap: string) => [`// ${gap} behind you`, `// ${gap} behind`],
+      ahead: (gap: string) => [`// ${gap} ahead of you`, `// ${gap} ahead`],
+    },
+  };
+
+  function describe(date: Date): string[] {
+    const text = notes[pageLocale()];
     const diff = -date.getTimezoneOffset() - zoneOffset(date);
-    if (diff === 0) return ['// mesmo horário que você', '// mesmo horário'];
+    if (diff === 0) return text.same;
     const gap = formatGap(Math.abs(diff));
-    return diff > 0
-      ? [`// ${gap} atrás de você`, `// ${gap} atrás`]
-      : [`// ${gap} à frente de você`, `// ${gap} à frente`];
+    return diff > 0 ? text.behind(gap) : text.ahead(gap);
   }
 
   function update() {

@@ -15,7 +15,7 @@ stack:
   - MySQL
   - JavaScript
 summary: Plataforma de vídeos de treinamento. Treina os colaboradores com cursos em vídeo e PDFs organizados em módulos, acompanha o progresso de cada pessoa e reúne escalas de RH, mentorias e relatórios.
-cover: ../../assets/projects/plataforma-de-videos.png
+cover: ../../../assets/projects/plataforma-de-videos.png
 video: ''
 ---
 
@@ -36,19 +36,19 @@ Conforme a empresa foi crescendo, ficou claro que não havia um treinamento padr
 
 Cada curso tem o player, a lista de aulas e os materiais em PDF. A plataforma reabre o curso na aula em que a pessoa parou.
 
-![Página de curso com o player de vídeo e a lista de aulas marcadas como assistidas, em andamento e pendentes](../../assets/projects/plataforma-de-videos/curso.png)
+![Página de curso com o player de vídeo e a lista de aulas marcadas como assistidas, em andamento e pendentes](../../../assets/projects/plataforma-de-videos/curso.png)
 
 A administração acompanha o progresso de cada pessoa em cada curso, com filtros e relatórios.
 
-![Estatísticas com total de usuários, cursos ativos, aulas concluídas, progresso médio e progresso detalhado por usuário](../../assets/projects/plataforma-de-videos/estatisticas.png)
+![Estatísticas com total de usuários, cursos ativos, aulas concluídas, progresso médio e progresso detalhado por usuário](../../../assets/projects/plataforma-de-videos/estatisticas.png)
 
 O RH organiza as pessoas por setor em um kanban de arrastar e soltar, com escalas, folgas e pausas.
 
-![Kanban de setores com as pessoas de cada equipe, a escala e quem está presente no dia](../../assets/projects/plataforma-de-videos/rh-setores.png)
+![Kanban de setores com as pessoas de cada equipe, a escala e quem está presente no dia](../../../assets/projects/plataforma-de-videos/rh-setores.png)
 
 O owner define, por conta, quais páginas cada administrador pode acessar.
 
-![Modal de criação de usuário com as permissões por página para administradores restritos](../../assets/projects/plataforma-de-videos/permissoes.png)
+![Modal de criação de usuário com as permissões por página para administradores restritos](../../../assets/projects/plataforma-de-videos/permissoes.png)
 
 Telas com dados fictícios do ambiente de demonstração.
 

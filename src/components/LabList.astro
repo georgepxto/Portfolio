@@ -1,18 +1,21 @@
 ---
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
-import type { LabItem } from '../data/lab';
+import { labBadges, type LabItem } from '../data/lab';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   items: LabItem[];
 }
 
 const { items } = Astro.props;
+const { locale } = useTranslations(Astro.url);
+const badges = labBadges[locale];
 ---
 
 <ul class="lab" role="list" data-reveal>
   {
     items.map((item) => {
-      const badge = item.href ? (item.linkLabel ?? 'repositório') : item.status;
+      const badge = item.href ? badges[item.linkLabel ?? 'repository'] : item.status && badges[item.status];
       return (
         <li class="item card">
           <div class="top">
@@ -21,7 +24,7 @@ const { items } = Astro.props;
                 <a href={item.href} target="_blank" rel="noopener">
                   {item.name}
                   <ArrowUpRight aria-hidden="true" />
-                  <span class="visually-hidden">({item.linkLabel ?? 'repositório'})</span>
+                  <span class="visually-hidden">({badges[item.linkLabel ?? 'repository']})</span>
                 </a>
               ) : (
                 item.name

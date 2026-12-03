@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ContributionGraph from '../components/ContributionGraph.astro';
+import Section from '../components/Section.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectCta from '../components/ProjectCta.astro';
+import FilterPills from '../components/FilterPills.astro';
+import ComponentCard from '../components/ComponentCard.astro';
+import StackMarquee from '../components/StackMarquee.astro';
+import LabList from '../components/LabList.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import StackList from '../components/StackList.astro';
+import ProcessSteps from '../components/ProcessSteps.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import { lab } from '../data/lab';
+import { services } from '../data/services';
+import { stack } from '../data/stack';
+import { guarantees, processSteps } from '../data/process';
+import { beforeAfter } from '../data/before-after';
+import { getFeaturedProjects } from '../lib/projects';
+import { getContributionStats, getContributions } from '../lib/github';
+import { components, componentsRepoUrl } from '../data/components';
+import { fullName, githubUrl, site, whatsappNumber } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+import { componentsPath, homePath } from '../i18n/locales';
+
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.home;
+const ids = t.ids;
+
+const projects = await getFeaturedProjects(locale);
+const projectFilters = (['sistemas', 'sites', 'produtos'] as const).map((value) => ({
+  value,
+  label: copy.work.filters[value],
+}));
+const ctaAfter = Math.min(2, projects.length);
+const contributions = await getContributions();
+const recentWeeks = contributions?.weeks.slice(-26) ?? [];
+const recentStats = getContributionStats(recentWeeks);
+const homeComponents = components.filter((component) => component.home);
+
+const years = projects.map((project) => Number(project.data.year)).filter(Number.isFinite);
+const yearRange = years.length ? (Math.min(...years) === Math.max(...years) ? `${Math.min(...years)}` : `${Math.min(...years)}–${Math.max(...years)}`) : '';
+const projectInfo = `${String(projects.length).padStart(2, '0')} ${copy.work.count(projects.length)}${yearRange ? ` · ${yearRange}` : ''}`;
+
+const place = locale === 'en' ? `${site.city}, ${t.country}` : `${site.city}, ${site.state}`;
+const title = copy.title(fullName, t.role, place);
+const description = copy.description;
+
+const homeUrl = new URL(homePath(locale), Astro.site).href;
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: site.city,
+  addressRegion: site.state,
+  addressCountry: site.country,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${homeUrl}#pessoa`,
+      name: fullName,
+      jobTitle: t.role,
+      url: homeUrl,
+      sameAs: [githubUrl],
+      address,
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${homeUrl}#servico`,
+      name: `${fullName} · ${t.role}`,
+      url: homeUrl,
+      telephone: `+${whatsappNumber}`,
+      address,
+      areaServed: [site.city, site.stateName, t.country],
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <Hero />
+
+  {contributions && <ContributionGraph data={contributions} />}
+
+  <Section
+    id={ids.work}
+    number="01"
+    label={copy.work.label}
+    info={projectInfo}
+    title={copy.work.title}
+    lede={copy.work.lede}
+  >
+    <FilterPills label={copy.work.filterLabel} target="lista-trabalhos" options={projectFilters} />
+    <div id="lista-trabalhos" class="project-grid" data-reveal>
+      {projects.slice(0, ctaAfter).map((project, index) => <ProjectCard project={project} index={index + 1} />)}
+      <ProjectCta />
+      {projects.slice(ctaAfter).map((project, index) => <ProjectCard project={project} index={index + ctaAfter + 1} />)}
+      <p class="empty mono" data-filter-empty hidden={projects.length > 0}>{copy.work.empty}</p>
+    </div>
+  </Section>
+
+  <Section
+    id={ids.process}
+    number="02"
+    label={copy.process.label}
+    info={copy.process.info}
+    title={copy.process.title}
+    lede={copy.process.lede}
+  >
+    <ProcessSteps steps={processSteps[locale]} guarantees={guarantees[locale]} />
+  </Section>
+
+  <Section
+    id={ids.services}
+    number="03"
+    label={copy.services.label}
+    info={copy.services.info}
+    title={copy.services.title}
+  >
+    <ServicesGrid items={services[locale]} />
+  </Section>
+
+  <Section
+    id={ids.beforeAfter}
+    number="04"
+    label={copy.beforeAfter.label}
+    info={copy.beforeAfter.info}
+    title={copy.beforeAfter.title}
+    lede={copy.beforeAfter.lede}
+  >
+    <BeforeAfter items={beforeAfter[locale]} />
+  </Section>
+
+  <Section
+    id={ids.lab}
+    number="05"
+    label={copy.lab.label}
+    info={copy.lab.info}
+    title={copy.lab.title}
+    lede={copy.lab.lede}
+  >
+    <LabList items={lab[locale]} />
+  </Section>
+
+  <Section
+    id={ids.components}
+    number="06"
+    label={copy.components.label}
+    info="web-components"
+    infoHref={componentsRepoUrl}
+    title={copy.components.title}
+    lede={copy.components.lede}
+  >
+    <ul class="component-grid" role="list" data-reveal>
+      {
+        homeComponents.map((component) => (
+          <ComponentCard
+            component={component}
+            weeks={recentWeeks}
+            total={recentStats.total}
+            streak={recentStats.longestStreak}
+            height={190}
+          />
+        ))
+      }
+    </ul>
+    <a class="all-components mono" href={componentsPath(locale)}>{copy.components.all}</a>
+  </Section>
+
+  <Section id={ids.about} number="07" label={copy.about.label} info={copy.about.info}>
+    <About headingId={`${ids.about}-titulo`} />
+  </Section>
+
+  <Section
+    id={ids.stack}
+    number="08"
+    label={copy.stack.label}
+    info={copy.stack.info}
+    title={copy.stack.title}
+    lede={copy.stack.lede}
+  >
+    <StackList groups={stack[locale]} />
+    <StackMarquee />
+  </Section>
+
+  <Contact />
+</BaseLayout>
+
+<style>
+  .project-grid,
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .component-grid {
+    margin-top: 0;
+  }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 24px 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .empty[hidden] {
+    display: none;
+  }
+
+  .all-components {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    text-underline-offset: 4px;
+    transition: color 0.15s ease, text-decoration-color 0.15s ease;
+  }
+
+  .all-components:hover {
+    color: var(--accent);
+    text-decoration-color: currentColor;
+  }
+
+  @media (max-width: 1000px) {
+    .project-grid,
+    .component-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 760px) {
+    .project-grid,
+    .component-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

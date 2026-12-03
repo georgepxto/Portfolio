@@ -1,4 +1,5 @@
 import { onPage } from './page';
+import { pageLang } from '../i18n/client';
 
 const EASE = 'cubic-bezier(.2, .7, .2, 1)';
 const LINE_EASE = 'cubic-bezier(.7, 0, .2, 1)';
@@ -42,7 +43,7 @@ const wipe = (element: Element, duration: number, delay: number) => {
 const count = (element: HTMLElement) => {
   const target = Number(element.dataset.count);
   if (!Number.isFinite(target)) return;
-  const format = new Intl.NumberFormat('pt-BR');
+  const format = new Intl.NumberFormat(pageLang());
   const unit = (value: number) => {
     const word = value === 1 ? element.dataset.unitOne : element.dataset.unitOther;
     return word ? ` ${word}` : '';

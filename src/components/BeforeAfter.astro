@@ -3,17 +3,21 @@ import ArrowDown from '@lucide/astro/icons/arrow-down';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import { padIndex } from '../lib/projects';
 import type { BeforeAfter } from '../data/before-after';
+import { useTranslations } from '../i18n/ui';
+import { projectPath } from '../i18n/locales';
 
 interface Props {
   items: BeforeAfter[];
 }
 
 const { items } = Astro.props;
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.home.beforeAfter;
 ---
 
 <div class="before-after-wrap" data-reveal>
   <div class="before-after" data-before-after>
-    <div class="tabs" role="tablist" aria-label="Projetos">
+    <div class="tabs" role="tablist" aria-label={copy.tabs}>
       {
         items.map((item, index) => (
           <button
@@ -47,20 +51,20 @@ const { items } = Astro.props;
             data-active={index === 0 ? '' : undefined}
           >
             <div class="before" data-swap>
-              <span class="label mono">Antes</span>
+              <span class="label mono">{copy.before}</span>
               <p class="before-text">{item.before}</p>
             </div>
             <span class="arrow" aria-hidden="true" data-swap>
               <ArrowDown />
             </span>
             <div class="after" data-swap>
-              <span class="label label-after mono">Depois</span>
+              <span class="label label-after mono">{copy.after}</span>
               <p class="after-text">{item.after}</p>
             </div>
             <div class="footer" data-swap>
               <span class="stack mono">{item.stack.join(' · ')}</span>
-              <a class="project-link" href={`/trabalhos/${item.slug}/`}>
-                Ver o projeto
+              <a class="project-link" href={projectPath(locale, item.slug)}>
+                {copy.view}
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </div>

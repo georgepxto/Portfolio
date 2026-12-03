@@ -1,25 +1,22 @@
 ---
+import { useTranslations } from '../i18n/ui';
+
 interface Props {
   headingId: string;
 }
 
 const { headingId } = Astro.props;
+const { t } = useTranslations(Astro.url);
+const copy = t.home.about;
 ---
 
 <div class="about" data-reveal>
   <div class="lead">
-    <h2 id={headingId}>Desenvolvedor web em Parnaíba, PI.</h2>
-    <p class="opening">Construo sistemas de gestão, produtos SaaS e sites para empresas. Do banco de dados à interface.</p>
+    <h2 id={headingId}>{copy.title}</h2>
+    <p class="opening">{copy.opening}</p>
   </div>
   <div class="text">
-    <p>
-      Comecei a programar em 2020, entre a faculdade e muitos projetos por conta própria. Hoje atendo empresas da
-      região como freelancer e mantenho produtos próprios.
-    </p>
-    <p>
-      Você fala direto comigo, recebe a proposta por escrito antes de começar e acompanha versões que já dá para
-      testar.
-    </p>
+    {copy.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
   </div>
 </div>
 

@@ -16,7 +16,7 @@ stack:
   - React Router
   - Vercel
 summary: Agenda e controle financeiro feito com carinho e sob medida para uma professora particular. Registra as aulas de cada turma, marca o que já foi dado e calcula quanto ela tem a receber no ciclo de pagamento.
-cover: ../../assets/projects/giz.png
+cover: ../../../assets/projects/giz.png
 video: ''
 ---
 
@@ -41,19 +41,19 @@ A semana é a tela do dia a dia: cada aula mostra o horário, a turma e se já f
 
 No mês, os pontos de cada dia mostram as aulas realizadas em verde e as pendentes em amarelo, e os feriados aparecem em vermelho. Ao escolher um dia, o painel ao lado lista as aulas e os eventos.
 
-![Calendário de novembro com as aulas de cada dia, os feriados de Finados e Consciência Negra e o painel do dia 12 com três aulas e uma reunião de pais](../../assets/projects/giz/mes.png)
+![Calendário de novembro com as aulas de cada dia, os feriados de Finados e Consciência Negra e o painel do dia 12 com três aulas e uma reunião de pais](../../../assets/projects/giz/mes.png)
 
 O relatório já vem com as datas do ciclo atual. Agrupa por turma ou por semana, pode esconder as pendentes e mostra as horas em sala e os feriados do período, pronto para copiar ou imprimir em PDF.
 
-![Relatório do ciclo de 21/10 a 20/11 com o total a receber, as aulas realizadas, as horas em sala, os feriados e as aulas de cada turma](../../assets/projects/giz/relatorio.png)
+![Relatório do ciclo de 21/10 a 20/11 com o total a receber, as aulas realizadas, as horas em sala, os feriados e as aulas de cada turma](../../../assets/projects/giz/relatorio.png)
 
 Em Turmas, cada turma mostra as aulas do mês, quantas já foram dadas e quanto rendeu.
 
-![Turmas com as aulas do mês, o progresso de cada uma e o valor faturado](../../assets/projects/giz/turmas.png)
+![Turmas com as aulas do mês, o progresso de cada uma e o valor faturado](../../../assets/projects/giz/turmas.png)
 
 No celular, o menu vira uma gaveta e as telas se reorganizam numa coluna só.
 
-![Calendário do mês, relatório e turmas no celular, lado a lado](../../assets/projects/giz/celular.png)
+![Calendário do mês, relatório e turmas no celular, lado a lado](../../../assets/projects/giz/celular.png)
 
 Telas com dados fictícios de uma conta de teste.
 

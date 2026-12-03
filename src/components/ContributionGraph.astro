@@ -3,6 +3,8 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Section from './Section.astro';
 import { getContributionStats, getRepoCommitCount, type Contributions, type ContributionWeek } from '../lib/github';
 import { githubUrl, repoCommitsUrl, site } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+import { localeInfo } from '../i18n/locales';
 
 interface Props {
   data: Contributions;
@@ -10,21 +12,24 @@ interface Props {
 
 const { data } = Astro.props;
 const { weeks } = data;
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.activity;
+const lang = localeInfo[locale].lang;
 
-const monthNames = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const monthNames = copy.months;
 const minLabelGap = 3;
 
 const toDate = (value: string) => new Date(`${value}T00:00:00Z`);
 const monthOf = (value: string) => toDate(value).getUTCMonth();
 
-const longDate = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'long', timeZone: 'UTC' });
-const shortDate = new Intl.DateTimeFormat('pt-BR', {
+const longDate = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' });
+const shortDate = new Intl.DateTimeFormat(lang, {
   day: 'numeric',
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC',
 });
-const number = new Intl.NumberFormat('pt-BR');
+const number = new Intl.NumberFormat(lang);
 
 const formatShort = (value: string) =>
   shortDate
@@ -33,11 +38,11 @@ const formatShort = (value: string) =>
     .map((part) => part.value.replace('.', ''))
     .join(' ');
 
-const plural = (count: number) => `${number.format(count)} ${count === 1 ? 'contribuição' : 'contribuições'}`;
+const plural = (count: number) => copy.contribution(number.format(count), count === 1);
 
 const describeDay = (count: number, date: string) => {
   const when = longDate.format(toDate(date));
-  return count === 0 ? `Nenhuma contribuição em ${when}` : `${plural(count)} em ${when}`;
+  return count === 0 ? copy.none(when) : copy.on(plural(count), when);
 };
 
 type MonthLabel = { column: number; month: number };
@@ -74,30 +79,30 @@ const stats = getContributionStats(weeks);
 const siteCommits = await getRepoCommitCount();
 
 const statItems = [
-  { label: 'Contribuições', value: number.format(stats.total), count: stats.total },
+  { label: copy.contributions, value: number.format(stats.total), count: stats.total },
   {
-    label: 'Maior sequência',
-    value: `${number.format(stats.longestStreak)} ${stats.longestStreak === 1 ? 'dia' : 'dias'}`,
+    label: copy.streak,
+    value: `${number.format(stats.longestStreak)} ${stats.longestStreak === 1 ? copy.dayOne : copy.dayOther}`,
     count: stats.longestStreak,
-    unitOne: 'dia',
-    unitOther: 'dias',
+    unitOne: copy.dayOne,
+    unitOther: copy.dayOther,
   },
   ...(siteCommits !== null
-    ? [{ label: 'Atualizações deste site', value: number.format(siteCommits), count: siteCommits, href: repoCommitsUrl }]
+    ? [{ label: copy.siteUpdates, value: number.format(siteCommits), count: siteCommits, href: repoCommitsUrl }]
     : []),
 ];
 
-const summary = `${plural(stats.total)} no GitHub nos últimos 12 meses`;
+const summary = copy.summary(plural(stats.total));
 ---
 
 <Section
-  id="atividade"
+  id={t.ids.activity}
   number="GitHub"
-  label="Atividade"
+  label={copy.label}
   info={`@${site.github}`}
   infoHref={githubUrl}
-  title="Atividade."
-  lede="Commits e revisões dos últimos 12 meses, atualizados todo dia. A primeira versão quase nunca é a final: cada parte desta página foi escrita, testada e refeita várias vezes."
+  title={copy.title}
+  lede={copy.lede}
 >
   <dl class="stats" style={`--stats: ${statItems.length}`} data-reveal>
     {
@@ -159,15 +164,15 @@ const summary = `${plural(stats.total)} no GitHub nos últimos 12 meses`;
 
       <div class="meta">
         <p class="caption">
-          {formatShort(firstDay.date)} a {formatShort(lastDay.date)} ·{' '}
-          <span class="source">Fonte: <a href={githubUrl} target="_blank" rel="noopener">GitHub</a></span>
+          {copy.range(formatShort(firstDay.date), formatShort(lastDay.date))} ·{' '}
+          <span class="source">{copy.source} <a href={githubUrl} target="_blank" rel="noopener">GitHub</a></span>
         </p>
         <div class="legend" aria-hidden="true">
-          <span>Menos</span>
+          <span>{copy.less}</span>
           <span class="swatches">
             {[0, 1, 2, 3, 4].map((level) => <span class="cell" data-level={level} />)}
           </span>
-          <span>Mais</span>
+          <span>{copy.more}</span>
         </div>
       </div>
     </div>

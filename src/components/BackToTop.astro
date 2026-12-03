@@ -1,8 +1,11 @@
 ---
 import ArrowUp from '@lucide/astro/icons/arrow-up';
+import { useTranslations } from '../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
 ---
 
-<button class="back-to-top" type="button" aria-label="Voltar ao topo" tabindex="-1" data-back-to-top>
+<button class="back-to-top" type="button" aria-label={t.backToTop} tabindex="-1" data-back-to-top>
   <svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
     <circle cx="24" cy="24" r="22.5" data-back-to-top-ring></circle>
   </svg>

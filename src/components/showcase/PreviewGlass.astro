@@ -1,10 +1,16 @@
+---
+import { useTranslations } from '../../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
+---
+
 <div class="pv-glass" aria-hidden="true">
   <div class="dots"></div>
   <div class="glass">
     <span class="logo mono">george<span class="slash">/</span></span>
     <span class="links">
-      <span class="link active">Trabalhos</span>
-      <span class="link">Sobre</span>
+      <span class="link active">{t.previews.glassWork}</span>
+      <span class="link">{t.previews.glassAbout}</span>
     </span>
     <span class="cta"></span>
   </div>

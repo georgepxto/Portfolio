@@ -4,22 +4,29 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import GridRow from './GridRow.astro';
 import PullCord from './PullCord.astro';
 import CordNote from './CordNote.astro';
-import { emailUrl, githubUrl, site, whatsappUrl } from '../config/site';
+import LanguageSwitch from './LanguageSwitch.astro';
+import { emailUrl, githubUrl, site, whatsappUrlWith } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+import { homePath } from '../i18n/locales';
+
+const { locale, t } = useTranslations(Astro.url);
+const home = homePath(locale);
+const nav = t.header.nav;
 
 const links = [
-  { href: '/#trabalhos', label: 'Trabalhos', number: '01' },
-  { href: '/#como-funciona', label: 'Como funciona', number: '02' },
-  { href: '/#servicos', label: 'Serviços', number: '03' },
-  { href: '/#componentes', label: 'Componentes', number: '06' },
-  { href: '/#sobre', label: 'Sobre', number: '07' },
-  { href: '/#contato', label: 'Contato', number: '09' },
+  { href: `${home}#${t.ids.work}`, label: nav.work, number: '01' },
+  { href: `${home}#${t.ids.process}`, label: nav.process, number: '02' },
+  { href: `${home}#${t.ids.services}`, label: nav.services, number: '03' },
+  { href: `${home}#${t.ids.components}`, label: nav.components, number: '06' },
+  { href: `${home}#${t.ids.about}`, label: nav.about, number: '07' },
+  { href: `${home}#${t.ids.contact}`, label: nav.contact, number: '09' },
 ];
 ---
 
-<header class="site-header" data-site-header transition:persist="site-header">
+<header class="site-header" data-site-header transition:persist={`site-header-${locale}`}>
   <div class="bar" data-site-bar>
-    <a class="logo mono" href="/#topo" aria-label="George, início">george.dev<span aria-hidden="true">/</span><span class="logo-section" aria-live="polite" data-logo-section></span></a>
-    <nav class="nav-inline" aria-label="Principal" data-nav-inline>
+    <a class="logo mono" href={`${home}#${t.ids.top}`} aria-label={t.header.logoLabel}>george.dev<span aria-hidden="true">/</span><span class="logo-section" aria-live="polite" data-logo-section data-top={t.ids.top}></span></a>
+    <nav class="nav-inline" aria-label={t.header.navLabel} data-nav-inline>
       <span class="nav-indicator" aria-hidden="true" data-nav-indicator></span>
       <ul role="list">
         {
@@ -31,21 +38,24 @@ const links = [
         }
       </ul>
     </nav>
-    <a class="nav-cta" href="/#contato">
-      Fale comigo
+    <LanguageSwitch class="lang-bar" />
+    <a class="nav-cta" href={`${home}#${t.ids.contact}`}>
+      {t.header.cta}
       <ArrowRight size={16} stroke-width={2} aria-hidden="true" />
     </a>
     <button
       class="menu-toggle"
       type="button"
-      aria-label="Abrir menu"
+      aria-label={t.header.openMenu}
+      data-label-open={t.header.openMenu}
+      data-label-close={t.header.closeMenu}
       aria-expanded="false"
       aria-controls="menu-celular"
       data-menu-toggle
     >
       <span class="menu-label mono" aria-hidden="true">
-        <span class="label-open">Menu</span>
-        <span class="label-close">Fechar</span>
+        <span class="label-open">{t.header.menu}</span>
+        <span class="label-close">{t.header.close}</span>
       </span>
       <span class="menu-icon" aria-hidden="true">
         <span></span>
@@ -56,7 +66,7 @@ const links = [
   </div>
 
   <div id="menu-celular" class="menu-panel" data-menu-panel data-lenis-prevent>
-    <nav aria-label="Principal">
+    <nav aria-label={t.header.navLabel}>
       <ul role="list">
         {
           links.map((link, index) => (
@@ -75,16 +85,19 @@ const links = [
 
     <GridRow class="menu-footer">
       <div class="menu-footer-inner">
-        {
-          site.available && (
-            <p class="menu-status mono">
-              <span class="menu-status-dot" aria-hidden="true" />
-              Disponível para novos projetos
-            </p>
-          )
-        }
-        <a class="button button-primary menu-cta" href={whatsappUrl} target="_blank" rel="noopener">
-          Pedir orçamento no WhatsApp
+        <div class="menu-top">
+          {
+            site.available && (
+              <p class="menu-status mono">
+                <span class="menu-status-dot" aria-hidden="true" />
+                {t.available}
+              </p>
+            )
+          }
+          <LanguageSwitch class="lang-menu" />
+        </div>
+        <a class="button button-primary menu-cta" href={whatsappUrlWith(t.whatsappMessage)} target="_blank" rel="noopener">
+          {t.quoteOnWhatsapp}
           <ArrowUpRight aria-hidden="true" />
         </a>
         <p class="menu-meta mono">
@@ -251,13 +264,20 @@ const links = [
     }
   }
 
+  @media (min-width: 1001px) {
+    .menu-panel :global(.lang-menu) {
+      display: none;
+    }
+  }
+
   @media (max-width: 1000px) {
     .bar {
       flex-wrap: nowrap;
       gap: 0;
     }
 
-    .nav-inline {
+    .nav-inline,
+    .bar :global(.lang-bar) {
       display: none;
     }
 
@@ -455,6 +475,13 @@ const links = [
         transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1) 320ms;
     }
 
+    .menu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
     .menu-status {
       display: flex;
       align-items: center;
@@ -612,6 +639,7 @@ const links = [
 <script>
   import { onElement, onPage } from '../scripts/page';
   import { getLenis } from '../scripts/smooth-scroll';
+  import { isHomePath } from '../i18n/locales';
 
   const root = document.documentElement;
 
@@ -641,7 +669,7 @@ const links = [
       if (open) getLenis()?.stop();
       else getLenis()?.start();
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+      toggle.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
       siblings().forEach((element) => {
         element.inert = open;
       });
@@ -688,7 +716,7 @@ const links = [
     const sectionLabel = document.querySelector<HTMLElement>('[data-logo-section]');
     if (!nav || !indicator || !sectionLabel) return;
 
-    const home = location.pathname === '/';
+    const home = isHomePath(location.pathname);
     const targets = Array.from(nav.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')).flatMap((link) => {
       const target = home ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null;
       return target ? [{ link, target }] : [];
@@ -746,7 +774,7 @@ const links = [
       }
 
       const current = sections.findLast(above)?.id ?? '';
-      showSection(current === 'topo' ? '' : current);
+      showSection(current === sectionLabel.dataset.top ? '' : current);
     };
 
     const schedule = () => {

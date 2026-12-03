@@ -1,16 +1,16 @@
 import { navigate } from 'astro:transitions/client';
 import { onPage } from './page';
 import { scrollToHash, scrollToY } from './smooth-scroll';
+import { isHomePath, projectSlugFromPath } from '../i18n/locales';
 
 type Dir = 'next' | 'prev';
 
 const root = document.documentElement;
-const PROJECT = /^\/trabalhos\/([^/]+)\/?$/;
 const RETURN_GAP = 96;
 const HIGHLIGHT = 1400;
 
-const slugOf = (url: URL) => url.pathname.match(PROJECT)?.[1];
-const isHome = (url: URL) => url.pathname === '/';
+const slugOf = (url: URL) => projectSlugFromPath(url.pathname);
+const isHome = (url: URL) => isHomePath(url.pathname);
 const isDir = (value: unknown): value is Dir => value === 'next' || value === 'prev';
 const closest = (element: Element | undefined, selector: string) =>
   element instanceof Element ? element.closest<HTMLElement>(selector) : null;

@@ -3,6 +3,8 @@ import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import ProjectCover from './ProjectCover.astro';
 import StackTags from './StackTags.astro';
 import { padIndex, type Project } from '../lib/projects';
+import { useTranslations } from '../i18n/ui';
+import { projectPath } from '../i18n/locales';
 
 interface Props {
   project: Project;
@@ -10,24 +12,25 @@ interface Props {
 }
 
 const { project, index } = Astro.props;
-const { title, meta, summary, stack, url, cover, video, category } = project.data;
-const href = `/trabalhos/${project.id}/`;
+const { locale, t } = useTranslations(Astro.url);
+const { slug, title, meta, summary, stack, url, cover, video, category } = project.data;
+const href = projectPath(locale, slug);
 const host = url ? new URL(url).hostname.replace(/^www\./, '') : undefined;
 ---
 
-<article class="project card" data-filter-item data-category={category} data-card={project.id}>
-  <div class="media" transition:name={`cover-${project.id}`} transition:animate="initial">
+<article class="project card" data-filter-item data-category={category} data-card={slug}>
+  <div class="media" transition:name={`cover-${slug}`} transition:animate="initial">
     <ProjectCover
       cover={cover}
       video={video}
       fit="cover"
-      alt={`Captura de tela do projeto ${title}`}
+      alt={t.project.screenshot(title)}
       widths={[400, 640, 800, 1280]}
       sizes="(min-width: 1000px) 420px, (min-width: 760px) 50vw, 100vw"
     />
   </div>
   <p class="meta mono">{padIndex(index)} · {meta}</p>
-  <h3 transition:name={`title-${project.id}`} transition:animate="initial">
+  <h3 transition:name={`title-${slug}`} transition:animate="initial">
     <a class="stretched" href={href}>{title}</a>
   </h3>
   <p class="summary">{summary}</p>

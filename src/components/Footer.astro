@@ -1,7 +1,9 @@
 ---
 import ArrowUp from '@lucide/astro/icons/arrow-up';
 import { fullName } from '../config/site';
+import { useTranslations } from '../i18n/ui';
 
+const { t } = useTranslations(Astro.url);
 const year = new Date().getFullYear();
 ---
 
@@ -11,11 +13,11 @@ const year = new Date().getFullYear();
     <p class="pulls" data-pulls hidden>
       <span class="pulls-dot" aria-hidden="true"></span>
       <span>
-        A luz já foi puxada <span class="pulls-value" data-pulls-value></span>{' '}<span data-pulls-unit data-one="vez" data-other="vezes">vezes</span>
+        {t.footer.pulled} <span class="pulls-value" data-pulls-value></span>{' '}<span data-pulls-unit data-one={t.footer.timeOne} data-other={t.footer.timeOther}>{t.footer.timeOther}</span>
       </span>
     </p>
     <a class="top-link" href="#conteudo">
-      Voltar ao topo
+      {t.backToTop}
       <ArrowUp aria-hidden="true" />
     </a>
   </div>

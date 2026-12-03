@@ -1,5 +1,7 @@
 ---
 import type { ContributionWeek } from '../../lib/github';
+import { useTranslations } from '../../i18n/ui';
+import { localeInfo } from '../../i18n/locales';
 
 interface Props {
   weeks: ContributionWeek[];
@@ -8,8 +10,10 @@ interface Props {
 }
 
 const { weeks, total, streak } = Astro.props;
-const number = new Intl.NumberFormat('pt-BR');
-const label = `${number.format(total)} contribuições no GitHub nas últimas ${weeks.length} semanas`;
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.previews;
+const number = new Intl.NumberFormat(localeInfo[locale].lang);
+const label = copy.activityLabel(number.format(total), weeks.length);
 ---
 
 <div class="pv-activity">
@@ -28,12 +32,12 @@ const label = `${number.format(total)} contribuições no GitHub nas últimas ${
   </div>
   <dl class="numbers">
     <div>
-      <dt class="mono">contribuições</dt>
+      <dt class="mono">{copy.contributions}</dt>
       <dd>{number.format(total)}</dd>
     </div>
     <div>
-      <dt class="mono">maior sequência</dt>
-      <dd>{streak} {streak === 1 ? 'dia' : 'dias'}</dd>
+      <dt class="mono">{copy.streak}</dt>
+      <dd>{streak} {streak === 1 ? t.activity.dayOne : t.activity.dayOther}</dd>
     </div>
   </dl>
 </div>

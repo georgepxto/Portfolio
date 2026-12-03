@@ -9,6 +9,7 @@ import PreviewDots from './showcase/PreviewDots.astro';
 import PreviewCopy from './showcase/PreviewCopy.astro';
 import { categoryLabel, componentUrl, type ShowcaseComponent } from '../data/components';
 import type { ContributionWeek } from '../lib/github';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   component: ShowcaseComponent;
@@ -20,6 +21,8 @@ interface Props {
 
 const { component, weeks, total, streak, height = 210 } = Astro.props;
 const published = component.status === 'publicado';
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.components;
 ---
 
 <li class="component card" data-filter-item data-category={component.category}>
@@ -34,19 +37,19 @@ const published = component.status === 'publicado';
   </div>
   <div class="head">
     <h3 class="tag-name mono">&lt;{component.tag}&gt;</h3>
-    <span class:list={['status', 'mono', { published }]}>{published ? 'publicado' : 'em breve'}</span>
+    <span class:list={['status', 'mono', { published }]}>{published ? copy.statusPublished : copy.statusSoon}</span>
   </div>
-  <p class="description">{component.description}</p>
+  <p class="description">{component.description[locale]}</p>
   <div class="foot">
-    <span class="category mono">{categoryLabel(component.category)}</span>
+    <span class="category mono">{categoryLabel(component.category, locale)}</span>
     {
       published ? (
         <a class="docs" href={componentUrl(component)} target="_blank" rel="noopener">
-          Código e docs
+          {copy.docs}
           <ArrowUpRight aria-hidden="true" />
         </a>
       ) : (
-        <span class="soon">Em breve</span>
+        <span class="soon">{copy.soon}</span>
       )
     }
   </div>

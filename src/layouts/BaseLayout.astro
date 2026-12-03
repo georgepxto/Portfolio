@@ -10,6 +10,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BackToTop from '../components/BackToTop.astro';
 import { fullName } from '../config/site';
+import { useTranslations } from '../i18n/ui';
+import { localeInfo, locales, translatePath } from '../i18n/locales';
 import { tokenCss } from '../config/tokens';
 import { ClientRouter } from 'astro:transitions';
 
@@ -22,12 +24,18 @@ interface Props {
 }
 
 const { title, description, image, type = 'website', jsonLd } = Astro.props;
+const { locale, t } = useTranslations(Astro.url);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const alternates = locales.map((target) => ({
+  lang: localeInfo[target].lang,
+  href: new URL(translatePath(Astro.url.pathname, target), Astro.site).href,
+}));
+const defaultAlternate = alternates[0].href;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 ---
 
 <!doctype html>
-<html lang="pt-BR">
+<html lang={localeInfo[locale].lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -71,6 +79,8 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((alternate) => <link rel="alternate" hreflang={alternate.lang} href={alternate.href} />)}
+    <link rel="alternate" hreflang="x-default" href={defaultAlternate} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -78,7 +88,7 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content={type} />
-    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:locale" content={localeInfo[locale].og} />
     <meta property="og:site_name" content={fullName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -92,7 +102,7 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
     <ClientRouter />
   </head>
   <body>
-    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    <a class="skip-link" href="#conteudo">{t.skipLink}</a>
     <div class="container">
       <Header />
       <main id="conteudo" tabindex="-1">

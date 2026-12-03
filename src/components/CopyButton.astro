@@ -1,5 +1,6 @@
 ---
 import Copy from '@lucide/astro/icons/copy';
+import { useTranslations } from '../i18n/ui';
 
 interface Props {
   value: string;
@@ -8,6 +9,7 @@ interface Props {
 }
 
 const { value, label, done } = Astro.props;
+const { t } = useTranslations(Astro.url);
 ---
 
 <button class="copy mono" type="button" aria-label={label} data-copy={value} data-done={done}>
@@ -16,8 +18,8 @@ const { value, label, done } = Astro.props;
     <svg class="check" viewBox="0 0 24 24" focusable="false"><path d="m4 12 5 5L20 6" pathLength="1" /></svg>
   </span>
   <span class="roll" aria-hidden="true">
-    <span class="line idle">copiar</span>
-    <span class="line done">copiado</span>
+    <span class="line idle">{t.copy.idle}</span>
+    <span class="line done">{t.copy.done}</span>
   </span>
 </button>
 

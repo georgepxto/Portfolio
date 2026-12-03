@@ -1,4 +1,6 @@
 ---
+import { useTranslations } from '../i18n/ui';
+
 interface Option {
   value: string;
   label: string;
@@ -11,7 +13,8 @@ interface Props {
 }
 
 const { label, target, options } = Astro.props;
-const all: Option = { value: 'todos', label: 'Todos' };
+const { t } = useTranslations(Astro.url);
+const all: Option = { value: 'todos', label: t.filters.all };
 ---
 
 <div class="filters" role="group" aria-label={label} aria-controls={target} data-filters={target}>

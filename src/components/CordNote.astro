@@ -1,21 +1,25 @@
 ---
 import '@fontsource/gochi-hand/400.css';
+import { useTranslations } from '../i18n/ui';
+
+const { locale, t } = useTranslations(Astro.url);
+const copy = t.cord;
 ---
 
-<div class="cord-note" aria-hidden="true" data-cord-note transition:persist="cord-note">
+<div class="cord-note" aria-hidden="true" data-cord-note transition:persist={`cord-note-${locale}`}>
   <div class="note-body">
     <svg class="note-arrow" width="46" height="40" viewBox="0 0 46 40">
       <path class="note-curve" d="M6 36 C 10 20, 22 10, 40 6"></path>
       <path class="note-tip" d="M31 2 L 40 6 L 33 13"></path>
     </svg>
     <p class="note-text">
-      puxe a cordinha<br />
-      <span class="note-on">pra acender a luz</span><span class="note-off">pra apagar a luz</span>
+      {copy.note}<br />
+      <span class="note-on">{copy.noteOn}</span><span class="note-off">{copy.noteOff}</span>
     </p>
   </div>
   <div class="note-compact">
     <span>
-      puxe a cordinha <span class="note-on">pra acender a luz</span><span class="note-off">pra apagar a luz</span>
+      {copy.note} <span class="note-on">{copy.noteOn}</span><span class="note-off">{copy.noteOff}</span>
     </span>
     <svg class="note-arrow" width="24" height="30" viewBox="0 0 24 30">
       <path class="note-curve" d="M2 4 C 12 4, 18 12, 19 26"></path>
@@ -24,9 +28,9 @@ import '@fontsource/gochi-hand/400.css';
   </div>
 </div>
 
-<p class="cord-count mono" aria-hidden="true" data-pulls data-cord-count hidden transition:persist="cord-count">
+<p class="cord-count mono" aria-hidden="true" data-pulls data-cord-count hidden transition:persist={`cord-count-${locale}`}>
   <span class="cord-count-dot"></span>
-  <span><span class="cord-count-value" data-pulls-value></span>{' '}<span data-pulls-unit data-one="puxada" data-other="puxadas">puxadas</span></span>
+  <span><span class="cord-count-value" data-pulls-value></span>{' '}<span data-pulls-unit data-one={copy.pullOne} data-other={copy.pullOther}>{copy.pullOther}</span></span>
 </p>
 
 <style>

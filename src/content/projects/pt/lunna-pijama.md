@@ -17,7 +17,7 @@ stack:
   - SEO local
 summary: Site de apresentação da marca de uma loja de pijamas em Teresina. O design partiu do Instagram e do logo da loja, e o site leva a cliente das fotos dos pijamas direto para a conversa no WhatsApp.
 url: https://lunnapijama.com.br
-cover: ../../assets/projects/lunna-pijama.png
+cover: ../../../assets/projects/lunna-pijama.png
 video: ''
 ---
 
@@ -38,23 +38,23 @@ A Lunna Pijama precisava de um site de apresentação da marca. O ponto de parti
 
 As coleções viram um provador: cada tamanho é uma pilha de polaroids, com filtro de P a XGG.
 
-![Seção de coleções com pilhas de polaroids por tamanho e o filtro de P a XGG](../../assets/projects/lunna-pijama/colecoes.png)
+![Seção de coleções com pilhas de polaroids por tamanho e o filtro de P a XGG](../../../assets/projects/lunna-pijama/colecoes.png)
 
 Ao abrir um álbum, as fotos aparecem em tela cheia, com as miniaturas embaixo e o botão para pedir pelo WhatsApp.
 
-![Mostruário em tela cheia com a foto do pijama, as miniaturas do álbum e o botão Quero este](../../assets/projects/lunna-pijama/mostruario.png)
+![Mostruário em tela cheia com a foto do pijama, as miniaturas do álbum e o botão Quero este](../../../assets/projects/lunna-pijama/mostruario.png)
 
 O "bilhetinho" apresenta a loja num cartão escrito à mão, no tom da marca.
 
-![Seção Um bilhetinho pra você, com a foto de um pijama e um cartão escrito à mão](../../assets/projects/lunna-pijama/bilhetinho.png)
+![Seção Um bilhetinho pra você, com a foto de um pijama e um cartão escrito à mão](../../../assets/projects/lunna-pijama/bilhetinho.png)
 
 A seção de compra mostra o passo a passo e uma conversa de exemplo no WhatsApp.
 
-![Seção Comprar é só uma conversa, com três passos e uma conversa de exemplo no WhatsApp](../../assets/projects/lunna-pijama/como-comprar.png)
+![Seção Comprar é só uma conversa, com três passos e uma conversa de exemplo no WhatsApp](../../../assets/projects/lunna-pijama/como-comprar.png)
 
 No celular, onde está a maior parte do público, o site mantém o mesmo cuidado.
 
-![Início, coleções e seção de compra no celular, lado a lado](../../assets/projects/lunna-pijama/celular.png)
+![Início, coleções e seção de compra no celular, lado a lado](../../../assets/projects/lunna-pijama/celular.png)
 
 ## Resultado
 

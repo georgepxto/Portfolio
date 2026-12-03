@@ -1,10 +1,13 @@
 ---
 import DotField from '../DotField.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const { t } = useTranslations(Astro.url);
 ---
 
 <div class="pv-dots">
   <DotField gap={18} radius={90} grow={3} avoid=".pv-dots .hint" />
-  <p class="hint mono" aria-hidden="true">mova o cursor</p>
+  <p class="hint mono" aria-hidden="true">{t.previews.dotsHint}</p>
 </div>
 
 <style>
