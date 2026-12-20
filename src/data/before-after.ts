@@ -20,6 +20,14 @@ export const beforeAfter: Record<Locale, BeforeAfter[]> = {
       slug: 'oticas-popular',
     },
     {
+      project: 'Veras Clin',
+      kind: 'Site de consultório',
+      before: 'O consultório só existia no Instagram, e marcar uma consulta começava com uma pergunta no direct.',
+      after: 'Um site encontrado no Google, com quiz de avaliação e agendamento pelo WhatsApp com a mensagem pronta.',
+      stack: ['React 19', 'Vite', 'CSS', 'Vercel', 'SEO local'],
+      slug: 'veras-clin',
+    },
+    {
       project: 'Escalas e folgas',
       kind: 'App interno de RH',
       before: 'A escala do mês saía numa planilha enviada pelo WhatsApp.',
@@ -52,6 +60,14 @@ export const beforeAfter: Record<Locale, BeforeAfter[]> = {
       after: 'A catalog with prices and installments, stock per store, a cart and pickup at either store.',
       stack: ['Next.js', 'Tailwind', 'Node.js', 'Asaas'],
       slug: 'oticas-popular',
+    },
+    {
+      project: 'Veras Clin',
+      kind: 'Dental practice website',
+      before: 'The practice only existed on Instagram, and booking started with a question in a DM.',
+      after: 'A website found on Google, with an evaluation quiz and WhatsApp booking with the message ready.',
+      stack: ['React 19', 'Vite', 'CSS', 'Vercel', 'Local SEO'],
+      slug: 'veras-clin',
     },
     {
       project: 'Shifts and days off',
