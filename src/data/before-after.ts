@@ -12,6 +12,14 @@ export interface BeforeAfter {
 export const beforeAfter: Record<Locale, BeforeAfter[]> = {
   pt: [
     {
+      project: 'Óticas Popular',
+      kind: 'Loja online',
+      before: 'Um site-folheto: pop-up na cara, nenhum preço e toda dúvida virando mensagem no WhatsApp.',
+      after: 'Catálogo com preço e parcelas, estoque por loja, carrinho e retirada numa das duas lojas.',
+      stack: ['Next.js', 'Tailwind', 'Node.js', 'Asaas'],
+      slug: 'oticas-popular',
+    },
+    {
       project: 'Escalas e folgas',
       kind: 'App interno de RH',
       before: 'A escala do mês saía numa planilha enviada pelo WhatsApp.',
@@ -37,6 +45,14 @@ export const beforeAfter: Record<Locale, BeforeAfter[]> = {
     },
   ],
   en: [
+    {
+      project: 'Óticas Popular',
+      kind: 'Online store',
+      before: 'A brochure website: a pop-up in your face, no prices, and every question turning into a WhatsApp message.',
+      after: 'A catalog with prices and installments, stock per store, a cart and pickup at either store.',
+      stack: ['Next.js', 'Tailwind', 'Node.js', 'Asaas'],
+      slug: 'oticas-popular',
+    },
     {
       project: 'Shifts and days off',
       kind: 'Internal HR app',
