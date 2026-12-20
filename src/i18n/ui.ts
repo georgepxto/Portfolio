@@ -160,6 +160,7 @@ const pt = {
   },
   project: {
     screenshot: (title: string) => `Captura de tela do projeto ${title}`,
+    restricted: 'acesso restrito',
     preview: 'prévia',
     playing: 'reproduzindo',
     placeholder: '[PRINT DO PROJETO]',
@@ -377,6 +378,7 @@ const en: Dictionary = {
   },
   project: {
     screenshot: (title) => `Screenshot of ${title}`,
+    restricted: 'restricted access',
     preview: 'preview',
     playing: 'playing',
     placeholder: '[PROJECT SCREENSHOT]',

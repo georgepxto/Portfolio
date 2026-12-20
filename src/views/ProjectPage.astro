@@ -89,6 +89,18 @@ const details = [
 
     <GridRow>
       <div class="case-cover">
+        <figure class="browser">
+          <div class="browser-bar">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="browser-url">
+              {host && (
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+              )}
+              {host ?? copy.restricted}
+            </span>
+            <span class="browser-spacer" aria-hidden="true"></span>
+          </div>
+          <div class="browser-screen">
         <ProjectCover
           transition:name={`cover-${slug}`}
           transition:animate="initial"
@@ -99,13 +111,15 @@ const details = [
           sizes="(min-width: 1180px) 1146px, 100vw"
           loading="eager"
         />
+          </div>
+        </figure>
       </div>
     </GridRow>
 
     <HatchBand />
 
     <GridRow data-pd>
-      <div class="prose">
+      <div class="prose" style={`--browser-url: ${JSON.stringify(host ?? copy.restricted)}`}>
         <Content />
       </div>
     </GridRow>
@@ -339,6 +353,138 @@ const details = [
     padding-left: 20px;
     border-left: 1px solid var(--accent);
     color: var(--text-muted);
+  }
+
+  .browser {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+
+  .browser-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .browser-dots {
+    display: flex;
+    gap: 6px;
+    width: 44px;
+    flex: none;
+  }
+
+  .browser-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--border-strong);
+  }
+
+  .browser-url {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .browser-url svg {
+    flex: none;
+    color: var(--text-faint);
+  }
+
+  .browser-spacer {
+    width: 44px;
+    flex: none;
+  }
+
+  .browser-screen :global(.cover) {
+    border: 0;
+  }
+
+  /* screenshots inside the case study get the same browser window, with the project's address */
+  .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira']))) {
+    position: relative;
+    overflow: hidden;
+    padding-top: 44px;
+    border: 1px solid var(--border-strong);
+    border-radius: 12px;
+    background:
+      radial-gradient(circle 5px at 19px 22px, var(--border-strong) 98%, transparent) no-repeat,
+      radial-gradient(circle 5px at 35px 22px, var(--border-strong) 98%, transparent) no-repeat,
+      radial-gradient(circle 5px at 51px 22px, var(--border-strong) 98%, transparent) no-repeat,
+      var(--surface);
+  }
+
+  .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira'])))::before {
+    content: '';
+    position: absolute;
+    top: 43px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira'])))::after {
+    content: var(--browser-url);
+    position: absolute;
+    top: 8px;
+    left: 72px;
+    right: 72px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 28px;
+    text-align: center;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira']))) :global(img) {
+    display: block;
+    border: 0;
+  }
+
+  @media (max-width: 520px) {
+    .browser-dots,
+    .browser-spacer {
+      display: none;
+    }
+
+    .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira']))) {
+      background: var(--surface);
+    }
+
+    .prose :global(p:has(> img:not([src*='celular']):not([src*='pagina-inteira'])))::after {
+      left: 12px;
+      right: 12px;
+    }
   }
 
   .next {
