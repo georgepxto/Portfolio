@@ -347,8 +347,8 @@ section{padding:clamp(72px,9vw,128px) 0}
 .tn-mark svg{display:block;width:28px;height:28px;overflow:visible}
 .tn-mark rect{transform-box:view-box}
 @keyframes px{0%{transform:scale(1)}40%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:1}}
-.tn.on .tn-mark rect,.tn-brand:hover .tn-mark rect{animation:px .55s cubic-bezier(.34,1.45,.64,1) both;animation-delay:var(--d)}
-.tn.on .tn-brand:hover .tn-mark rect{animation-name:px2}
+.tn.remount .tn-mark rect{animation:px .55s cubic-bezier(.34,1.45,.64,1) both;animation-delay:var(--d)}@media(hover:hover){.tn-brand:hover .tn-mark rect{animation:px .55s cubic-bezier(.34,1.45,.64,1) both;animation-delay:var(--d)}}
+
 @keyframes px2{0%{transform:scale(1)}40%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:1}}
 .tn-name{display:grid;overflow:hidden;max-width:220px;transition:max-width .6s var(--ease),opacity .4s,transform .6s var(--ease)}
 .tn-name b{font:700 15px 'Inter Tight',sans-serif;line-height:1.2}
@@ -461,7 +461,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .terms div::before{content:'';flex:none;width:10px;height:10px;border-radius:2px;background:var(--gd)}
 .me::after{content:none}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ft .ft-dev{color:#c2cac5;border-bottom:1px solid #34403a;transition:color .2s,border-color .2s}.ft .ft-dev:hover{color:var(--g);border-color:var(--g)}.ft-row1,.ft-row2{position:relative;z-index:2}#nav.instant,#nav.instant *{transition:none!important;animation:none!important}.tn.open .tn-mark rect{animation:none}@media(max-width:1060px){#nav .tn-bar{height:auto!important;min-height:68px}#nav.on .tn-bar{min-height:58px}#nav .tn-card{transition:grid-template-rows .36s cubic-bezier(.2,.7,.2,1)!important}#nav.open .tn-card{transition:grid-template-rows .5s cubic-bezier(.34,1.3,.64,1)!important}#nav .tn-card li{transition:opacity .18s,transform .3s cubic-bezier(.2,.7,.2,1)}#nav.open .tn-bar{transition:border-radius .4s,max-width .5s cubic-bezier(.2,.7,.2,1),padding .3s,background .3s!important}}</style>
+.ft .ft-dev{color:#c2cac5;border-bottom:1px solid #34403a;transition:color .2s,border-color .2s}.ft .ft-dev:hover{color:var(--g);border-color:var(--g)}.ft-row1,.ft-row2{position:relative;z-index:2}#nav.instant,#nav.instant *{transition:none!important;animation:none!important}@media(max-width:1060px){#nav .tn-bar{height:auto!important;min-height:68px}#nav.on .tn-bar{min-height:58px}#nav .tn-card{transition:grid-template-rows .36s cubic-bezier(.2,.7,.2,1)!important}#nav.open .tn-card{transition:grid-template-rows .5s cubic-bezier(.34,1.3,.64,1)!important}#nav .tn-card li{transition:opacity .18s,transform .3s cubic-bezier(.2,.7,.2,1)}#nav.open .tn-bar{transition:border-radius .4s,max-width .5s cubic-bezier(.2,.7,.2,1),padding .3s,background .3s!important}}@media(max-width:1060px){#nav .tn-bar{grid-template-rows:68px auto;align-content:start}#nav.on .tn-bar{grid-template-rows:58px auto}#nav.open .tn-bar{padding:0 10px 9px!important}#nav.on.open .tn-bar{padding:0 8px 9px!important}#nav.on.open{padding-top:14px}}</style>
   <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -722,7 +722,7 @@ const nav=document.getElementById('nav'),pill=document.getElementById('pill'),li
 const ids=links.map(a=>a.getAttribute('href').slice(1));let active=null;
 function place(a){if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px'}
 function setActive(id){active=id;links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));document.querySelectorAll('.tn-card li a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));place(links.find(a=>a.classList.contains('act')))}
-function onScroll(){const y=scrollY;nav.classList.toggle('on',y>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',Math.min(1,y/Math.max(1,innerHeight*.8)));
+function onScroll(){const y=scrollY;const was=nav.classList.contains('on'),now=y>40;nav.classList.toggle('on',now);if(now&&!was&&!nav.classList.contains('instant')){nav.classList.add('remount');clearTimeout(nav._rt);nav._rt=setTimeout(()=>nav.classList.remove('remount'),1200)}const h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',Math.min(1,y/Math.max(1,innerHeight*.8)));
   let cur=null;for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.45)cur=id}
   if(cur!==active)setActive(cur)}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>place(links.find(a=>a.classList.contains('act'))));
