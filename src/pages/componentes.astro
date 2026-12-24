@@ -251,7 +251,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-d
 .how p{margin-top:8px;color:var(--mu);font-size:15px}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.chg,.how{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.chero{padding-top:120px}}
-#nav.instant,#nav.instant *{transition:none!important;animation:none!important}.nav.open .mark rect{animation:none}</style>
+#nav.instant,#nav.instant *{transition:none!important;animation:none!important}.nav.open .mark rect{animation:none}@media(max-width:980px){#nav .bar{height:auto!important;min-height:68px}#nav.on .bar{min-height:58px}#nav .card{transition:grid-template-rows .36s cubic-bezier(.2,.7,.2,1)!important}#nav.open .card{transition:grid-template-rows .5s cubic-bezier(.34,1.3,.64,1)!important}#nav .card li{transition:opacity .18s,transform .3s cubic-bezier(.2,.7,.2,1)}#nav.open .bar{transition:border-radius .4s,max-width .5s cubic-bezier(.2,.7,.2,1),padding .3s,background .3s!important}}</style>
     <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
