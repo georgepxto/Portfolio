@@ -29,6 +29,7 @@ const img = {
   takeone: await webp(takeoneSrc, 900),
   videos: await webp(videosSrc, 900),
   photo: await webp(photoSrc, 256),
+  photoLg: await webp(photoSrc, 720),
 };
 
 const title = 'George Peixoto · Sites e sistemas para empresas em Parnaíba';
@@ -78,7 +79,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
 .mono{font-family:'JetBrains Mono',monospace}
 .disp{font-family:'Inter Tight',Inter,sans-serif;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--gd)}
-.tag::before{content:'';width:22px;height:2px;background:currentColor}
+.tag::before{content:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px)}
 .btn-g{background:var(--g);color:#04170c;box-shadow:0 10px 30px -10px color-mix(in oklab,var(--g) 80%,transparent)}
@@ -171,7 +172,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .case p{margin-top:14px;color:var(--mu)}
 .bul{display:grid;gap:8px;margin-top:18px}
 .bul li{display:flex;gap:10px;font-size:15.5px}
-.bul li::before{content:'';flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--gl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313874a' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
+.bul li::before{content:'';flex:none;width:9px;height:9px;margin-top:8px;border-radius:2px;background:var(--g)}
 .links{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;margin-top:24px}
 .lk{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:15px}
 .lk.g{color:var(--gd)}
@@ -217,7 +218,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .proc{background:var(--paper)}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
 .st{position:relative;padding:26px 24px 28px;border-radius:18px;border:1px solid var(--bd);background:var(--cream)}
-.st .n{font:800 56px/1 'Inter Tight',sans-serif;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1.5px var(--gd)}
+.st .n{font:400 52px/1 Anton,sans-serif;color:var(--gd)}
 .st b{display:block;margin-top:22px;font:700 21px 'Inter Tight',sans-serif;letter-spacing:-.02em}
 .st p{margin-top:8px;font-size:15px;color:var(--mu)}
 .terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -440,6 +441,15 @@ section{padding:clamp(72px,9vw,128px) 0}
 .ft{color:#eef2ef;font-size:15px}.ft a{text-decoration:none}.ft-w{width:min(1180px,calc(100% - 48px));margin:0 auto}.ft p{margin:0}.ft .ft-say{margin-top:22px}.ft .ft-h6{margin-bottom:12px}
 @media(max-width:860px){.ft-row1{grid-template-columns:1fr 1fr}.ft-row1>div:first-child{grid-column:1/-1}}
 @media(max-width:520px){.ft-row1{grid-template-columns:1fr}}
+
+.nn{display:inline-block;font:400 13px 'JetBrains Mono',monospace;color:var(--g);letter-spacing:.04em}
+.ni b{margin-top:14px}
+.ni.cta .nn{color:#04170c;font-weight:500}
+.px{flex:none;width:10px;height:10px;margin-top:7px;border-radius:2px;background:var(--g)}
+.terms svg{display:none}
+.terms div::before{content:'';flex:none;width:10px;height:10px;border-radius:2px;background:var(--gd)}
+.me::after{content:none}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 </style>
   </head>
   <body>
@@ -579,7 +589,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 
 <section class="sobre" id="sobre">
   <div class="w sobre-g">
-    <div class="me rv" role="img" aria-label="Foto de George Peixoto">GP<small>foto</small></div>
+    <div class="me rv"><img src={img.photoLg} alt="Foto de George Peixoto"></div>
     <div class="rv">
       <p class="tag">Quem faz</p>
       <h2 class="h2 disp">George Peixoto, desenvolvedor web em Parnaíba.</h2>
@@ -662,10 +672,10 @@ const R=['Óticas','Clínicas e consultórios','Lojas','Escolas','Academias','Es
 const ic={o:'<circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14h2M3 14l2-7M21 14l-2-7"/>',c:'<path d="M12 3c-3 0-5 2-5 5 0 4 2 6 2 9 0 2 1 4 2 4s1-3 1-5 0 5 1 5 2-2 2-4c0-3 2-5 2-9 0-3-2-5-5-5z"/>',l:'<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',e:'<path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11v5c3 2 7 2 10 0v-5"/>',a:'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>',r:'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>'};
 const svg=p=>'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
 const N=[['o','Óticas e lojas','Catálogo com preço, estoque por loja e compra ou reserva pelo site.'],['c','Clínicas e consultórios','Tratamentos explicados, agendamento pelo WhatsApp e atendimento de urgência.'],['e','Escolas e cursos','Turmas, estrutura e matrícula com a mensagem já pronta para a secretaria.'],['a','Academias','Planos, unidades, horários e aula experimental marcada pelo WhatsApp.'],['l','Escritórios','Áreas de atuação, equipe e contato direto, com a sobriedade que a profissão pede.'],['r','Restaurantes e delivery','Cardápio com fotos e pedido que chega pronto no WhatsApp.']];
-$('#ng').innerHTML=N.map(n=>'<div class="ni rv"><span class="ic">'+svg(ic[n[0]])+'</span><b>'+n[1]+'</b><p>'+n[2]+'</p></div>').join('')+'<a class="ni cta rv" data-wa="Olá, George! Meu ramo não está na lista do seu site e queria conversar sobre um projeto." href="#contato"><span class="ic">'+svg('<path d="M12 5v14M5 12h14"/>')+'</span><div><b>Seu ramo não está aqui?</b><p>Me conta o que você faz. Monto o site em cima do que o seu cliente precisa.</p></div></a>';
+$('#ng').innerHTML=N.map((n,i)=>'<div class="ni rv"><span class="nn">0'+(i+1)+'</span><b>'+n[1]+'</b><p>'+n[2]+'</p></div>').join('')+'<a class="ni cta rv" data-wa="Olá, George! Meu ramo não está na lista do seu site e queria conversar sobre um projeto." href="#contato"><span class="nn">Fale comigo ↗</span><div><b>Seu ramo não está aqui?</b><p>Me conta o que você faz. Monto o site em cima do que o seu cliente precisa.</p></div></a>';
 
 /* inclui */
-const ck='<span class="ck">'+svg('<path d="M20 6 9 17l-5-5"/>').replace('stroke-width="2"','stroke-width="3"')+'</span>';
+const ck='<span class="px" aria-hidden="true"></span>';
 const I=[['Versão para celular','Funciona bem em qualquer tela.'],['Configuração para o Google','Título, descrição e envio para indexação.'],['Botão de WhatsApp','Com a mensagem pronta para o cliente.'],['Domínio e hospedagem','Orientação na compra e configuração.'],['Carregamento rápido','Imagens otimizadas e código leve.'],['Proposta por escrito','Escopo, prazo e valor antes de começar.'],['Versões para testar','Você acompanha e ajusta no caminho.'],['Entrega com treinamento','Mostro como usar no dia a dia.']];
 $('#il').innerHTML=I.map(i=>'<li class="rv">'+ck+'<div><b>'+i[0]+'</b><span>'+i[1]+'</span></div></li>').join('');
 $('#opt').innerHTML=['Catálogo de produtos','Loja com pagamento online','Agendamento integrado','Painel para editar sozinho','Sistema sob medida'].map(o=>'<li>'+o+'<span>opcional</span></li>').join('');
