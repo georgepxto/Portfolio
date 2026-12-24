@@ -245,7 +245,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-d
 @media(max-width:1060px){.pr-a{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 110px}.pr-d{display:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:860px){.hg,.head,.ct{grid-template-columns:minmax(0,1fr)}.hero{padding-top:96px}.pr-a{grid-template-columns:30px minmax(0,1fr);gap:8px 14px}.pr-s,.pr-st{grid-column:2}.ext{top:auto;bottom:22px}.lgrid{grid-template-columns:minmax(0,1fr)}.xi{grid-template-columns:minmax(0,1fr);gap:6px}.peek{display:none}.cl a{grid-template-columns:90px minmax(0,1fr) auto}.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-.ft-row{position:relative;z-index:2}</style>
+.ft-row{position:relative;z-index:2}#nav.instant,#nav.instant *{transition:none!important;animation:none!important}</style>
   <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -255,7 +255,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
 </head>
   <body>
 
-<header class="nav" id="nav">
+<header class="nav instant" id="nav">
   <div class="bar">
     <a class="brand" href="#topo" aria-label="George Peixoto, início do perfil de dev"><span class="mark"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:160ms"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:200ms"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:240ms"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a" style="--d:280ms"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:200ms"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:240ms"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:280ms"/></svg></span><span class="name"><b>George Peixoto</b><small>Desenvolvedor full stack</small></span></a>
     <nav class="links" id="links" aria-label="Seções"><span class="pill" id="pill"></span><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#atividade">Atividade</a><a href="#lab">Laboratório</a><a href="#experiencia">Experiência</a></nav>
@@ -356,6 +356,7 @@ document.querySelectorAll('.card a').forEach(a=>a.addEventListener('click',()=>t
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))toggle(false)});
 onScroll();
+const settle=()=>{onScroll();requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('instant')))};if(document.readyState==='complete')settle();else addEventListener('load',settle,{once:true});
 }</script>
 <script is:inline>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -458,7 +458,7 @@ section{padding:clamp(72px,9vw,128px) 0}
 .terms div::before{content:'';flex:none;width:10px;height:10px;border-radius:2px;background:var(--gd)}
 .me::after{content:none}
 .me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ft .ft-dev{color:#c2cac5;border-bottom:1px solid #34403a;transition:color .2s,border-color .2s}.ft .ft-dev:hover{color:var(--g);border-color:var(--g)}.ft-row1,.ft-row2{position:relative;z-index:2}</style>
+.ft .ft-dev{color:#c2cac5;border-bottom:1px solid #34403a;transition:color .2s,border-color .2s}.ft .ft-dev:hover{color:var(--g);border-color:var(--g)}.ft-row1,.ft-row2{position:relative;z-index:2}#nav.instant,#nav.instant *{transition:none!important;animation:none!important}</style>
   <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -469,7 +469,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
   <body>
 
 
-<header class="tn" id="nav">
+<header class="tn instant" id="nav">
   <div class="tn-bar">
     <a class="tn-brand" href="#topo" aria-label="George Peixoto, início"><span class="tn-mark"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:160ms"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:200ms"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:240ms"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a" style="--d:280ms"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:200ms"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:240ms"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:280ms"/></svg></span><span class="tn-name"><b>George Peixoto</b><small>Sites e sistemas</small></span></a>
     <nav class="tn-links" id="links" aria-label="Seções"><span class="tn-pill" id="pill"></span><a href="#trabalhos">Trabalhos</a><a href="#ramos">Para quem</a><a href="#incluso">O que inclui</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></nav>
@@ -736,6 +736,7 @@ document.querySelectorAll('.tn-card a').forEach(a=>a.addEventListener('click',()
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))toggle(false)});
 onScroll();
+const settle=()=>{onScroll();requestAnimationFrame(()=>requestAnimationFrame(()=>nav.classList.remove('instant')))};if(document.readyState==='complete')settle();else addEventListener('load',settle,{once:true});
 }</script>
 <script is:inline>{/* letras da marca sobem perto do cursor (como o rodapé "calçada" do uitrem) */
 const gi=document.getElementById('ftgiant'),L=[...gi.querySelectorAll('.ft-wd span')];
