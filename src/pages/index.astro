@@ -260,9 +260,9 @@ section{padding:clamp(72px,9vw,128px) 0}
 .final .btn-k{background:var(--ink);color:#fff}.final .btn-k:hover{background:#1c2520}
 .final .btn-o{color:#04170c}
 .contacts{position:relative;display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;font-weight:600;font-size:15px}
-footer{background:var(--ink);color:#9aa49e;font-size:14px}
-footer .w{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px}
-footer a:hover{color:#fff}
+
+
+
 .fab{position:fixed;right:20px;bottom:20px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--g);color:#04170c;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.45);transition:transform .2s}
 .fab:hover{transform:scale(1.06)}
 
@@ -417,6 +417,29 @@ footer a:hover{color:#fff}
 @media(max-width:860px){.th-w{grid-template-columns:minmax(0,1fr)}.th{padding-top:90px}}
 .tn{color:#eef2ef}.tn a{text-decoration:none}.tn-brand,.tn-card li a,.tn-hl p{color:inherit}.tn .tn-hl a{color:#eef2ef}.tn .tn-mbtn{font-weight:600;color:#0b0d0c}.tn button{font:inherit}
 
+.ft-mk{display:inline-flex;align-items:center;gap:12px}
+.ft-mk svg{width:30px;height:30px}
+.ft-mk b{font:700 16px 'Inter Tight',sans-serif;line-height:1.15}.ft-mk small{display:block;font-size:12.5px;color:#8d9792;font-weight:500}
+.ft-i{width:18px;height:18px;flex:none}
+.ft-h6{font:600 11.5px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6d7872;margin-bottom:14px}
+.ft-col a,.ft-col span{display:block;padding:4px 0;color:#c2cac5;transition:color .2s}.ft-col a:hover{color:#fff}
+.ft-up{display:inline-flex;align-items:center;gap:10px;color:#a9b2ad;font-size:13.5px}.ft-up span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid #34403a;transition:border-color .3s,transform .4s cubic-bezier(.34,1.45,.64,1)}.ft-up:hover span{border-color:var(--g);transform:translateY(-3px)}
+.ft-copy{font-size:13px;color:#6d7872}
+
+
+.ft{background:var(--ink);overflow:hidden}
+.ft-row1{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;padding:72px 0 44px;border-bottom:1px solid #1f2723}
+.ft-say{font:600 22px/1.25 'Inter Tight',sans-serif;max-width:16ch;margin-top:22px}
+.ft-say em{font-style:normal;color:var(--g)}
+.ft-row2{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0}
+.ft-giant{display:flex;align-items:flex-end;gap:clamp(10px,2vw,28px);padding:0 24px;margin-bottom:-.06em;font:400 clamp(90px,17vw,270px)/.8 Anton,sans-serif;color:#eef2ef;justify-content:center;user-select:none}
+.ft-giant svg{width:.72em;height:.72em;margin-bottom:.12em;flex:none}
+.ft-giant .ft-wd{display:flex}
+.ft-giant .ft-wd span{display:inline-block;transition:transform .5s cubic-bezier(.34,1.45,.64,1),color .4s;will-change:transform}
+
+.ft{color:#eef2ef;font-size:15px}.ft a{text-decoration:none}.ft-w{width:min(1180px,calc(100% - 48px));margin:0 auto}.ft p{margin:0}.ft .ft-say{margin-top:22px}.ft .ft-h6{margin-bottom:12px}
+@media(max-width:860px){.ft-row1{grid-template-columns:1fr 1fr}.ft-row1>div:first-child{grid-column:1/-1}}
+@media(max-width:520px){.ft-row1{grid-template-columns:1fr}}
 </style>
   </head>
   <body>
@@ -587,7 +610,17 @@ footer a:hover{color:#fff}
 </section>
 </main>
 
-<footer><div class="w"><span>© 2026 George Peixoto · Sites e sistemas para empresas</span><a href="#topo">Voltar ao topo ↑</a></div></footer>
+<footer class="ft"><div class="ft-w">
+  <div class="ft-row1">
+    <div><span class="ft-mk"><svg class="" viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef"/></svg><span><b>George Peixoto</b><small>Sites e sistemas · Parnaíba, PI</small></span></span><p class="ft-say">Seu cliente procura. <em>Acha você.</em></p></div>
+    <div class="ft-col"><p class="ft-h6">Navegação</p><a href="#trabalhos">Trabalhos</a><a href="#ramos">Para quem</a><a href="#incluso">O que inclui</a><a href="#processo">Como funciona</a><a href="#duvidas">Dúvidas</a></div>
+    <div class="ft-col"><p class="ft-h6">Contato</p><a data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato">WhatsApp · (86) 99476-7818</a><a href="mailto:georgepxto@gmail.com">georgepxto@gmail.com</a></div>
+    <div class="ft-col"><p class="ft-h6">Onde</p><span>Parnaíba, PI</span><span>Atendo de forma remota em todo o Brasil</span><span>Resposta em até 1 dia útil</span></div>
+  </div>
+  <div class="ft-row2"><span class="ft-copy">© 2026 George Peixoto · Sites e sistemas para empresas</span><a class="ft-up" href="#topo"><span><svg class="ft-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span>Voltar ao topo</a></div>
+</div>
+<div class="ft-giant" aria-hidden="true" id="ftgiant"><svg class="" viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef"/></svg><span class="ft-wd"><span>P</span><span>E</span><span>I</span><span>X</span><span>O</span><span>T</span><span>O</span></span></div>
+</footer>
 
 <a class="fab" data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato" aria-label="Falar no WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg></a>
 
@@ -673,6 +706,12 @@ document.querySelectorAll('.tn-card a').forEach(a=>a.addEventListener('click',()
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
 addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))toggle(false)});
 onScroll();
+}</script>
+<script is:inline>{/* letras da marca sobem perto do cursor (como o rodapé "calçada" do uitrem) */
+const gi=document.getElementById('ftgiant'),L=[...gi.querySelectorAll('.ft-wd span')];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+gi.addEventListener('pointermove',e=>{L.forEach(s=>{const r=s.getBoundingClientRect(),d=Math.abs(e.clientX-(r.left+r.width/2)),k=Math.max(0,1-d/220);s.style.transform=`translateY(${-k*18}%)`;s.style.color=k>.55?'#22c06a':''})});
+gi.addEventListener('pointerleave',()=>L.forEach(s=>{s.style.transform='';s.style.color=''}));}
 }</script>
 
   </body>
