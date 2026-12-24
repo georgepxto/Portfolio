@@ -1,0 +1,372 @@
+---
+// Versão para recrutadores e devs. A página inicial (/) é a versão para empresas.
+import { getImage } from 'astro:assets';
+import contributions from '../data/contributions.json';
+import oticasSrc from '../assets/projects/oticas-popular.jpg';
+import verasSrc from '../assets/projects/veras-clin.jpg';
+import lunnaSrc from '../assets/projects/lunna-pijama.png';
+import escalasSrc from '../assets/projects/escalas-e-folgas.png';
+import gestaoSrc from '../assets/projects/gestao-assistencia-social.png';
+import videosSrc from '../assets/projects/plataforma-de-videos.png';
+import takeoneSrc from '../assets/projects/takeone.png';
+import gizSrc from '../assets/projects/giz.png';
+import hedgeSrc from '../assets/projects/hedge.png';
+
+const webp = async (src: ImageMetadata) =>
+  (await getImage({ src, width: 720, format: 'webp', quality: 80 })).src;
+
+const img = {
+  oticas: await webp(oticasSrc),
+  veras: await webp(verasSrc),
+  lunna: await webp(lunnaSrc),
+  escalas: await webp(escalasSrc),
+  gestao: await webp(gestaoSrc),
+  videos: await webp(videosSrc),
+  takeone: await webp(takeoneSrc),
+  giz: await webp(gizSrc),
+  hedge: await webp(hedgeSrc),
+};
+
+const total = contributions.total;
+const weeks = contributions.weeks.length;
+const months = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const fmt = (iso: string) => {
+  const [y, m] = iso.split('-');
+  return `${months[Number(m) - 1]} ${y}`;
+};
+const range = `${fmt(contributions.from)} a ${fmt(contributions.to)}`;
+const graph = contributions.weeks
+  .map((w) => '<span class="wk">' + w.days.map((d) => `<i class="l${d.level}"></i>`).join('') + '</span>')
+  .join('');
+
+const title = 'George Peixoto · Desenvolvedor full stack em Parnaíba, PI';
+const description =
+  'Desenvolvedor full stack em Parnaíba, PI. React, TypeScript e Node, com sistemas em produção, stack de cada projeto e atividade no GitHub.';
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d0c" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style is:inline>
+/* VOICE: sério e técnico; IDEA: a versão de dev do mesmo site — mesma marca, com terminal, stack por projeto e o gráfico de contribuições em pixels;
+   COLOUR and TYPE: #0b0d0c, verde #22c06a, Anton + Inter + JetBrains Mono; LAYOUT: escuro do começo ao fim, linhas e tabelas em vez de cartões */
+:root{--g:#22c06a;--ink:#0b0d0c;--ink2:#111513;--line:#1e2622;--mu:#a9b2ad;--fa:#6d7872;--spring:cubic-bezier(.34,1.45,.64,1);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--ink);color:#eef2ef;font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+.w{width:min(1180px,calc(100% - 48px));margin:0 auto}
+.mono{font:500 12.5px 'JetBrains Mono',monospace;letter-spacing:.02em;color:var(--fa)}
+.mono b{color:var(--g);font-weight:500}
+.h2{font:400 clamp(44px,5.6vw,84px)/.9 Anton,sans-serif;text-transform:uppercase}
+.h2 em{font-style:normal;color:var(--g)}
+.sec{padding:clamp(80px,10vw,130px) 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px 48px;align-items:end;margin-bottom:44px}
+.head .mono{display:block;margin-bottom:16px}
+.head p.lede{color:var(--mu);max-width:46ch}
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:center;pointer-events:none;padding-top:0;transition:padding .6s var(--ease)}
+.bar{pointer-events:auto;position:relative;width:100%;max-width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;align-content:center;gap:0 20px;
+  height:78px;padding:0 max(24px,calc((100% - 1180px)/2));border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;
+  background:rgba(11,13,12,0);transition:max-width .7s var(--ease),height .6s var(--ease),padding .7s var(--ease),border-radius .7s var(--ease),background .5s,border-color .5s,box-shadow .5s}
+.nav.on{padding-top:14px}
+.nav.on .bar{max-width:min(800px,calc(100% - 24px));height:60px;padding:0 8px;border-radius:999px;border:1px solid rgba(255,255,255,.1);
+  background:rgba(11,14,12,.86);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 18px 40px -18px rgba(0,0,0,.7)}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.mark{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.mark svg{display:block;width:28px;height:28px;overflow:visible}
+.mark rect{transform-box:fill-box;transform-origin:center}
+@keyframes px{0%{transform:scale(1)}40%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:1}}
+.nav.on .mark rect,.brand:hover .mark rect{animation:px .55s cubic-bezier(.34,1.45,.64,1) both;animation-delay:var(--d)}
+.nav.on .brand:hover .mark rect{animation-name:px2}
+@keyframes px2{0%{transform:scale(1)}40%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:1}}
+.name{display:grid;overflow:hidden;max-width:220px;transition:max-width .6s var(--ease),opacity .4s,transform .6s var(--ease)}
+.name b{font:700 15px 'Inter Tight',sans-serif;line-height:1.2}
+.name small{font-size:12.5px;color:#8d9792;line-height:1.3}
+.nav.on .name{max-width:0;opacity:0;transform:translateX(-14px)}
+.links{position:relative;justify-self:center;display:flex;gap:2px;padding:4px;border-radius:999px}
+.links a{position:relative;z-index:1;white-space:nowrap;padding:9px 15px;border-radius:999px;font-size:14.5px;font-weight:500;color:#a9b2ad;transition:color .3s}
+.links a.act{color:#04170c}
+.links a:not(.act):hover{color:#fff}
+.pill{position:absolute;z-index:0;top:4px;bottom:4px;left:0;width:0;border-radius:999px;background:var(--g);opacity:0;
+  transition:left .5s var(--spring),width .5s var(--spring),opacity .3s}
+.cta{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 20px;border-radius:999px;background:#eef2ef;color:#0b0d0c;font-weight:600;font-size:14.5px;white-space:nowrap;transition:background .3s,height .6s var(--ease)}
+.cta:hover{background:var(--g)}
+.cta svg{width:17px;height:17px}
+.nav.on .cta{height:44px}
+.mbtn{display:none}
+.progress{position:absolute;left:24px;right:24px;bottom:-1px;height:2px;border-radius:2px;background:var(--g);transform-origin:left;transform:scaleX(var(--p,0));transition:opacity .4s}
+.nav.on .progress{opacity:0}
+
+/* mobile card (guarda-sol) */
+.card{display:none}
+@media(max-width:1180px){.name small{display:none}.links a{padding:9px 12px}}
+@media(max-width:980px){
+  .links,.cta{display:none}
+  .bar{grid-template-columns:1fr auto;height:68px}
+  .nav.on .bar{height:58px}
+  .mbtn{display:inline-flex;align-items:center;gap:10px;height:42px;padding:0 8px 0 16px;border:0;border-radius:999px;background:#eef2ef;color:#0b0d0c;font-weight:600;font-size:14px;cursor:pointer}
+  .burger{position:relative;width:26px;height:26px;border-radius:50%;background:#0b0d0c}
+  .burger i{position:absolute;left:8px;right:8px;height:1.6px;background:#eef2ef;border-radius:2px;transition:transform .5s var(--spring),top .3s}
+  .burger i:nth-child(1){top:10px}.burger i:nth-child(2){top:14.5px}
+  .nav.open .burger i:nth-child(1){top:12.2px;transform:rotate(45deg)}
+  .nav.open .burger i:nth-child(2){top:12.2px;transform:rotate(-45deg)}
+  .nav.open{padding-top:10px}
+  .nav.open .bar{max-width:calc(100% - 20px);height:auto;padding:9px 9px 9px 10px;border-radius:26px;border:1px solid rgba(255,255,255,.1);background:rgba(16,20,18,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:height .55s var(--spring),border-radius .4s,max-width .5s var(--spring),padding .3s}
+  .nav.open .name{max-width:220px;opacity:1;transform:none}
+    .card{grid-column:1/-1;align-self:start;display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--spring)}
+  .nav.open .card{grid-template-rows:1fr}
+  .card>div{overflow:hidden}
+  .card ol{list-style:none;margin:12px 0 0;padding:0;counter-reset:n}
+  .card li{border-top:1px solid rgba(255,255,255,.07);opacity:0;transform:translateY(10px);transition:opacity .35s,transform .45s var(--spring)}
+  .nav.open .card li{opacity:1;transform:none}
+  .nav.open .card li:nth-child(1){transition-delay:.08s}.nav.open .card li:nth-child(2){transition-delay:.13s}.nav.open .card li:nth-child(3){transition-delay:.18s}.nav.open .card li:nth-child(4){transition-delay:.23s}.nav.open .card li:nth-child(5){transition-delay:.28s}
+  .card li a{counter-increment:n;display:flex;align-items:baseline;gap:14px;padding:13px 8px;font:400 30px/1 Anton,sans-serif;text-transform:uppercase}
+  .card li a::before{content:'0' counter(n);font:400 12px 'JetBrains Mono',monospace;color:#7b857f;transform:translateY(-12px)}
+  .card li a.act{color:var(--g)}
+  .hl{margin:10px 0 2px;padding:16px;border-radius:18px;background:var(--g);color:#04170c;display:grid;gap:10px}
+  .hl p{font-weight:600;line-height:1.35}
+  .hl a{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;border-radius:999px;background:#0b0d0c;color:#eef2ef;font-weight:600}
+}
+
+
+.name{max-width:280px}
+.cta{background:#eef2ef}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;padding-top:120px}
+.hg{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:48px 56px;align-items:center;padding:24px 0 48px}
+.hero h1{font:400 clamp(60px,7vw,112px)/.95 Anton,sans-serif;text-transform:uppercase}
+.hero h1 span{color:var(--g)}
+.hero .sub{margin-top:22px;font-size:18px;color:var(--mu);max-width:40ch}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;background:var(--g);color:#04170c;font-weight:600}
+.lnk{display:inline-flex;align-items:center;min-height:52px;padding:0 4px;font-weight:600;border-bottom:1.5px solid #3a4540}
+.term{border-radius:14px;background:#0f1311;border:1px solid #232c27;box-shadow:0 40px 80px -40px rgba(0,0,0,.9);overflow:hidden}
+.term-b{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid #1d2521;background:#121714}
+.term-b i{width:10px;height:10px;border-radius:50%;background:#2d3732}.term-b i:first-child{background:var(--g)}
+.term-b span{margin-left:10px;font:12px 'JetBrains Mono',monospace;color:var(--fa)}
+.term pre{margin:0;padding:22px 22px 26px;font:14px/1.75 'JetBrains Mono',monospace;color:#c9d1cc;white-space:pre-wrap;min-height:330px}
+.term .p{color:var(--g)}.term .k{color:#8fd4ad}.term .s{color:#e6c97a}.term .n{color:#9bb7ff}
+.caret{display:inline-block;width:8px;height:1.1em;vertical-align:-3px;background:var(--g);animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.stats div{padding:20px 0 24px}.stats div+div{padding-left:24px;border-left:1px solid var(--line)}
+.stats b{display:block;font:400 34px/1 Anton,sans-serif;color:var(--g)}
+.stats span{font:500 12.5px 'JetBrains Mono',monospace;color:var(--fa)}
+/* projetos */
+.pl{border-top:1px solid var(--line)}
+.pr{position:relative;border-bottom:1px solid var(--line)}
+.pr-a{display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.4fr) minmax(0,1.3fr) 130px;gap:20px;align-items:center;padding:22px 0;transition:padding .4s var(--ease),background .3s}
+.pr:hover .pr-a{padding-left:12px;background:linear-gradient(90deg,rgba(34,192,106,.06),transparent 70%)}
+.pr-n{font:500 13px 'JetBrains Mono',monospace;color:var(--fa)}
+.pr:hover .pr-n{color:var(--g)}
+.pr-t b{display:block;font:700 20px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.pr-t small{display:block;margin-top:2px;font-size:13.5px;color:var(--fa)}
+.pr-d{font-size:14.5px;color:var(--mu)}
+.pr-s{display:flex;flex-wrap:wrap;gap:6px}
+.pr-s span{padding:3px 8px;border-radius:5px;border:1px solid #27312c;font:12px 'JetBrains Mono',monospace;color:#c2cac5}
+.pr-st{display:flex;align-items:center;gap:8px;font:12.5px 'JetBrains Mono',monospace;color:var(--fa)}
+.pr-st i{width:8px;height:8px;border-radius:2px;background:#3a4540}.pr-st i.on{background:var(--g)}
+.ext{position:absolute;right:0;top:6px;font:12px 'JetBrains Mono',monospace;color:var(--g);padding:2px 0}
+.peek{position:fixed;z-index:40;left:0;top:0;width:340px;aspect-ratio:16/10;border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px -20px rgba(0,0,0,.9);pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85) rotate(-3deg);transition:opacity .25s,transform .4s var(--spring)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(-3deg)}
+.peek img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pnote{margin-top:16px}
+/* stack */
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.sg{background:var(--ink);padding:22px 22px 26px}
+.sg ul{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}
+.sg li{padding:5px 10px;border-radius:6px;background:#141a17;border:1px solid #222b26;font:13px 'JetBrains Mono',monospace;color:#dfe5e1}
+.sg:last-child{grid-column:span 1}
+/* atividade */
+.gw{overflow-x:auto;padding:24px;border:1px solid var(--line);border-radius:14px;background:#0e1210}
+.graph{display:flex;gap:4px;width:max-content}
+.wk{display:flex;flex-direction:column;gap:4px}
+.wk i{width:17px;height:17px;border-radius:3px;background:#18201c}
+.wk i.l1{background:#134d2c}.wk i.l2{background:#1a7a43}.wk i.l3{background:#1fa95b}.wk i.l4{background:var(--g)}
+.gfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14px}
+.leg{display:flex;align-items:center;gap:4px}.leg i{width:11px;height:11px;border-radius:2px}
+/* lab */
+.lgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lb{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:var(--ink2);border:1px solid var(--line);transition:border-color .25s}
+.lb:hover{border-color:#2f3b35}
+.lb-h{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.lb-h b{font:700 18px 'Inter Tight',sans-serif}
+.lb-l{flex:none;font:12px 'JetBrains Mono',monospace;color:var(--g)}.lb-l.off{color:var(--fa)}
+.lb p{font-size:14.5px;color:var(--mu);flex:1}
+.lb code{font:12.5px 'JetBrains Mono',monospace;color:#8fd4ad}
+.more{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:20px 22px;border-radius:14px;border:1px dashed #2c3631}
+.more p{color:var(--mu)}.more a{font-weight:600;color:var(--g)}
+/* experiência */
+.xp{border-top:1px solid var(--line)}
+.xi{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;padding:30px 0;border-bottom:1px solid var(--line)}
+.xi .when{font:500 13px 'JetBrains Mono',monospace;color:var(--g);padding-top:4px}
+.xi h3{font:700 22px 'Inter Tight',sans-serif;letter-spacing:-.02em}
+.xi h3 small{display:block;margin-top:2px;font:500 14px Inter,sans-serif;color:var(--fa)}
+.xi ul{margin-top:14px;display:grid;gap:8px}
+.xi li{display:flex;gap:12px;color:#c9d1cc;max-width:70ch}
+.xi li::before{content:'';flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--g)}
+/* contato */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.ct h2{font:400 clamp(56px,8vw,128px)/.86 Anton,sans-serif;text-transform:uppercase}
+.ct h2 span{color:var(--g)}
+.cl{display:grid;border-top:1px solid var(--line)}
+.cl a{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .35s var(--ease)}
+.cl a:hover{padding-left:10px}
+.cl a span:first-child{font:12.5px 'JetBrains Mono',monospace;color:var(--fa)}
+.cl a b{font-weight:600;font-size:17px}
+.cl a i{font-style:normal;color:var(--g)}
+/* footer */
+.ft{border-top:1px solid var(--line);overflow:hidden}
+.ft-row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:26px 0}
+.ft-row .mono a{color:#c2cac5}.ft-row .mono a:hover{color:#fff}
+.giant{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,28px);padding:0 24px;margin-bottom:-.06em;font:400 clamp(90px,17vw,270px)/.8 Anton,sans-serif;color:#eef2ef;user-select:none}
+.giant svg{width:.72em;height:.72em;margin-bottom:.12em;flex:none}
+.giant .wd{display:flex}.giant .wd span{display:inline-block;transition:transform .5s var(--spring),color .4s}
+@media(max-width:1060px){.pr-a{grid-template-columns:36px minmax(0,1fr) minmax(0,1fr) 110px}.pr-d{display:none}.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.hg,.head,.ct{grid-template-columns:minmax(0,1fr)}.hero{padding-top:96px}.pr-a{grid-template-columns:30px minmax(0,1fr);gap:8px 14px}.pr-s,.pr-st{grid-column:2}.ext{top:auto;bottom:22px}.lgrid{grid-template-columns:minmax(0,1fr)}.xi{grid-template-columns:minmax(0,1fr);gap:6px}.peek{display:none}.cl a{grid-template-columns:90px minmax(0,1fr) auto}.stats{grid-template-columns:minmax(0,1fr)}.stats div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+  </head>
+  <body>
+
+<header class="nav" id="nav">
+  <div class="bar">
+    <a class="brand" href="#topo" aria-label="George Peixoto, início do perfil de dev"><span class="mark"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:160ms"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:200ms"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:240ms"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a" style="--d:280ms"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:200ms"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:240ms"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:280ms"/></svg></span><span class="name"><b>George Peixoto</b><small>Desenvolvedor full stack · Parnaíba, PI</small></span></a>
+    <nav class="links" id="links" aria-label="Seções"><span class="pill" id="pill"></span><a href="#projetos">Projetos</a><a href="#stack">Stack</a><a href="#atividade">Atividade</a><a href="#lab">Laboratório</a><a href="#experiencia">Experiência</a></nav>
+    <a class="cta" href="#contato">Falar comigo</a>
+    <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="card">Menu<span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    <div class="card" id="card"><div>
+      <ol><li><a href="#projetos">Projetos</a></li><li><a href="#stack">Stack</a></li><li><a href="#atividade">Atividade</a></li><li><a href="#lab">Laboratório</a></li><li><a href="#experiencia">Experiência</a></li></ol>
+      <div class="hl"><p>Aberto a vagas remotas e em Parnaíba. Respondo em até 1 dia útil.</p><a href="mailto:georgepxto@gmail.com">georgepxto@gmail.com ↗</a></div>
+    </div></div>
+    <span class="progress" id="prog"></span>
+  </div>
+</header>
+
+<section class="hero" id="topo"><div class="w" style="flex:1;display:flex;flex-direction:column">
+  <div class="hg">
+    <div>
+      <p class="mono"><b>~/dev</b> · George Peixoto · full stack</p>
+      <h1 style="margin-top:20px">Do banco<br>de dados<br><span>à interface.</span></h1>
+      <p class="sub">Desenvolvedor full stack em Parnaíba, PI. React, TypeScript e Node no dia a dia, com sistemas em produção usados por outras pessoas.</p>
+      <div class="row"><a class="btn" href="#projetos">Ver projetos ↓</a><a class="lnk" href="https://github.com/georgepxto" target="_blank" rel="noopener">github.com/georgepxto ↗</a></div>
+    </div>
+    <div class="term" aria-label="Perfil em formato JSON"><div class="term-b"><i></i><i></i><i></i><span>~/george — zsh</span></div><pre id="tp"></pre></div>
+  </div>
+  <div class="stats"><div><b>{total}</b><span>contribuições no GitHub em 12 meses</span></div><div><b>09</b><span>projetos com stack documentada</span></div><div><b>2020</b><span>programando desde</span></div></div>
+</div></section>
+
+<section class="sec" id="projetos"><div class="w">
+  <div class="head"><div><span class="mono">01 / projetos</span><h2 class="h2">Projetos<em>.</em></h2></div><p class="lede">Sistemas, sites e produtos próprios. Cada linha leva ao estudo de caso com o problema, as decisões e a stack.</p></div>
+  <ol class="pl" id="pl">
+<li class="pr" data-img={img.oticas}><a class="pr-a" href="/trabalhos/oticas-popular"><span class="pr-n">01</span><span class="pr-t"><b>Óticas Popular</b><small>Loja online · 2026</small></span><span class="pr-d">Catálogo, carrinho e pagamento online integrado ao Asaas, com retirada na loja.</span><span class="pr-s"><span>Next.js</span><span>Tailwind</span><span>Node.js</span><span>Asaas</span></span><span class="pr-st"><i class="on"></i>No ar</span></a><a class="ext" href="https://oticaspopular.com" target="_blank" rel="noopener">site ↗</a></li>
+<li class="pr" data-img={img.veras}><a class="pr-a" href="/trabalhos/veras-clin"><span class="pr-n">02</span><span class="pr-t"><b>Veras Clin</b><small>Site de consultório · 2026</small></span><span class="pr-d">Quiz que monta a mensagem de agendamento no WhatsApp e SEO local.</span><span class="pr-s"><span>React 19</span><span>Vite</span><span>CSS</span><span>Vercel</span></span><span class="pr-st"><i class="on"></i>No ar</span></a><a class="ext" href="https://www.verasclin.com.br" target="_blank" rel="noopener">site ↗</a></li>
+<li class="pr" data-img={img.escalas}><a class="pr-a" href="/trabalhos/escalas-e-folgas"><span class="pr-n">03</span><span class="pr-t"><b>Escalas e folgas</b><small>App de RH · 2026</small></span><span class="pr-d">Escala mensal, férias e pedidos de folga e troca, no lugar da planilha.</span><span class="pr-s"><span>React 19</span><span>TypeScript</span><span>Hono</span><span>MariaDB</span><span>PWA</span></span><span class="pr-st"><i class=""></i>Pedido da RH</span></a></li>
+<li class="pr" data-img={img.gestao}><a class="pr-a" href="/trabalhos/gestao-assistencia-social"><span class="pr-n">04</span><span class="pr-t"><b>Gestão de assistência social</b><small>Sistema de gestão · 2026</small></span><span class="pr-d">Validação de CPF, detecção de duplicados, mapa de calor por bairro e trilha de auditoria.</span><span class="pr-s"><span>NestJS</span><span>MariaDB</span><span>React</span><span>Vite</span></span><span class="pr-st"><i class=""></i>Proposta</span></a></li>
+<li class="pr" data-img={img.videos}><a class="pr-a" href="/trabalhos/plataforma-de-videos"><span class="pr-n">05</span><span class="pr-t"><b>Plataforma de vídeos</b><small>Treinamento interno · 2025</small></span><span class="pr-d">Cursos em vídeo e PDF por módulo, progresso por pessoa e relatórios.</span><span class="pr-s"><span>Node.js</span><span>Express</span><span>MySQL</span><span>JavaScript</span></span><span class="pr-st"><i class="on"></i>Em produção</span></a></li>
+<li class="pr" data-img={img.takeone}><a class="pr-a" href="/trabalhos/takeone"><span class="pr-n">06</span><span class="pr-t"><b>TakeOne</b><small>CRM para produtoras · 2026</small></span><span class="pr-d">Clientes, pacotes, agenda de gravações sincronizada com o Google Calendar e pagamentos.</span><span class="pr-s"><span>React 19</span><span>Vite</span><span>Supabase</span><span>Google Calendar</span></span><span class="pr-st"><i class=""></i>Em desenvolvimento</span></a></li>
+<li class="pr" data-img={img.giz}><a class="pr-a" href="/trabalhos/giz"><span class="pr-n">07</span><span class="pr-t"><b>Giz</b><small>Agenda e financeiro · 2026</small></span><span class="pr-d">Aulas por turma e cálculo do que a professora tem a receber no ciclo.</span><span class="pr-s"><span>React 19</span><span>Vite</span><span>Firebase</span><span>React Router</span></span><span class="pr-st"><i class="on"></i>Em uso diário</span></a></li>
+<li class="pr" data-img={img.hedge}><a class="pr-a" href="/trabalhos/hedge"><span class="pr-n">08</span><span class="pr-t"><b>Hedge</b><small>Finanças pessoais · 2025</small></span><span class="pr-d">Saldo real, previsão do fim do mês e gastos divididos que viram cobrança.</span><span class="pr-s"><span>React</span><span>TypeScript</span><span>Supabase</span><span>Tailwind</span></span><span class="pr-st"><i class="on"></i>No ar</span></a><a class="ext" href="https://gethedge.vercel.app/" target="_blank" rel="noopener">site ↗</a></li>
+<li class="pr" data-img={img.lunna}><a class="pr-a" href="/trabalhos/lunna-pijama"><span class="pr-n">09</span><span class="pr-t"><b>Lunna Pijama</b><small>Site de marca · 2026</small></span><span class="pr-d">Site leve sem framework, do catálogo de fotos direto para o WhatsApp.</span><span class="pr-s"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></span><span class="pr-st"><i class="on"></i>No ar</span></a><a class="ext" href="https://lunnapijama.com.br" target="_blank" rel="noopener">site ↗</a></li>
+  </ol>
+  <p class="mono pnote">Passe o mouse para ver a tela · clique para abrir o estudo de caso</p>
+</div></section>
+<div class="peek" id="peek"><img alt="" id="peekimg"></div>
+
+<section class="sec" id="stack"><div class="w">
+  <div class="head"><div><span class="mono">02 / stack</span><h2 class="h2">Stack<em>.</em></h2></div><p class="lede">Só o que está nos projetos desta página. Uso no trabalho, não só em tutorial.</p></div>
+  <div class="sgrid"><div class="sg"><p class="mono">Linguagens</p><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Rust</li></ul></div><div class="sg"><p class="mono">Front-end</p><ul><li>React</li><li>Next.js</li><li>Vite</li><li>React Router</li><li>Tailwind</li><li>HTML</li><li>CSS</li><li>PWA</li></ul></div><div class="sg"><p class="mono">Back-end</p><ul><li>Node.js</li><li>NestJS</li><li>Express</li><li>Hono</li></ul></div><div class="sg"><p class="mono">Dados</p><ul><li>MariaDB</li><li>MySQL</li><li>Supabase</li><li>Firebase</li><li>SQLite</li></ul></div><div class="sg"><p class="mono">Infra</p><ul><li>VPS</li><li>Hostinger Cloud</li><li>Vercel</li></ul></div><div class="sg"><p class="mono">Integrações</p><ul><li>Asaas</li><li>Google Calendar</li><li>Telegram</li><li>WhatsApp</li></ul></div><div class="sg"><p class="mono">Ferramentas</p><ul><li>Git</li><li>Playwright</li><li>ffmpeg</li></ul></div><div class="sg"><p class="mono">Uso diário</p><ul><li>React</li><li>TypeScript</li><li>Node.js</li><li>Git</li></ul></div></div>
+</div></section>
+
+<section class="sec" id="atividade"><div class="w">
+  <div class="head"><div><span class="mono">03 / atividade</span><h2 class="h2">Atividade<em>.</em></h2></div><p class="lede">Commits e revisões no GitHub nas últimas {weeks} semanas. Cada quadrado é um dia.</p></div>
+  <div class="gw"><div class="graph" role="img" aria-label={`${total} contribuições no GitHub nos últimos 12 meses`} set:html={graph}></div></div>
+  <div class="gfoot"><span class="mono"><b>{total}</b> contribuições · {range}</span><span class="mono leg">menos <i style="background:#18201c"></i><i style="background:#134d2c"></i><i style="background:#1a7a43"></i><i style="background:#1fa95b"></i><i style="background:#22c06a"></i> mais</span></div>
+</div></section>
+
+<section class="sec" id="lab"><div class="w">
+  <div class="head"><div><span class="mono">04 / laboratório</span><h2 class="h2">Laboratório<em>.</em></h2></div><p class="lede">Ferramentas que fiz para uso próprio: apps nativos em Rust, bots e automações.</p></div>
+  <div class="lgrid"><article class="lb"><div class="lb-h"><b>Wireless Battery</b><a class="lb-l" href="https://github.com/georgepxto/wireless-battery-rust" target="_blank" rel="noopener">repositório ↗</a></div><p>Bateria do mouse, teclado, fone e controle sem fio na barra de tarefas do Windows, sem o software de cada marca.</p><code>Rust · Win32</code></article><article class="lb"><div class="lb-h"><b>MonitorHub</b><a class="lb-l" href="https://github.com/georgepxto/Monitor" target="_blank" rel="noopener">repositório ↗</a></div><p>Acompanha as páginas de status de bancos brasileiros e do PIX em tempo real.</p><code>Node · React</code></article><article class="lb"><div class="lb-h"><b>Bots de licitação</b><span class="lb-l off">privado</span></div><p>Acompanham licitações e diários oficiais do Piauí e avisam no Telegram.</p><code>Python · Node · Telegram</code></article><article class="lb"><div class="lb-h"><b>Bot de Figurinhas</b><a class="lb-l" href="https://github.com/georgepxto/botfigurinhawpp" target="_blank" rel="noopener">repositório ↗</a></div><p>Transforma fotos e vídeos em figurinhas, normais e animadas, no WhatsApp.</p><code>Node · ffmpeg</code></article><article class="lb"><div class="lb-h"><b>Caça-Cliente</b><span class="lb-l off">privado</span></div><p>Encontra empresas locais sem site no Google Maps, para prospecção.</p><code>React · Node · Playwright</code></article><article class="lb"><div class="lb-h"><b>MCHOSE V9</b><span class="lb-l off">em andamento</span></div><p>App portátil para controlar o headset MCHOSE V9 Pro sem o software oficial.</p><code>Rust</code></article><article class="lb"><div class="lb-h"><b>FilaKaraokê</b><span class="lb-l off">privado</span></div><p>Fila de karaokê em tempo real: cada convidado entra pelo celular.</p><code>React · Supabase</code></article><article class="lb"><div class="lb-h"><b>Início</b><span class="lb-l off">privado</span></div><p>Launcher leve para Google TV, feito para a TCL C6K.</p><code>Google TV</code></article><article class="lb"><div class="lb-h"><b>MercadoSystem</b><a class="lb-l" href="https://github.com/georgepxto/MercadoSytem" target="_blank" rel="noopener">repositório ↗</a></div><p>Gestão de feiras: vendedores, boxes, horários, check-in e pedidos.</p><code>Laravel · PHP · MySQL</code></article></div>
+  <div class="more"><p>Também separei componentes deste site em pacotes independentes de framework, com código aberto.</p><a href="/componentes">Ver componentes →</a></div>
+</div></section>
+
+<section class="sec" id="experiencia"><div class="w">
+  <div class="head"><div><span class="mono">05 / experiência</span><h2 class="h2">Experiência<em>.</em></h2></div><p class="lede">Antes de programar em tempo integral, liderei suporte técnico. Foi lá que comecei a escrever software para resolver problemas reais de processo.</p></div>
+  <div class="xp">
+    <div class="xi"><span class="when">2026 → hoje</span><div><h3>Desenvolvedor freelancer<small>Parnaíba, PI · remoto</small></h3><ul><li>Sites e lojas online para empresas da região, do design ao deploy, com domínio, SEO local e integração com WhatsApp.</li><li>Loja da Óticas Popular com catálogo, carrinho e pagamento integrado ao Asaas.</li><li>Produtos próprios em uso: Giz, Hedge e TakeOne.</li></ul></div></div>
+    <div class="xi"><span class="when">2024 → 2026</span><div><h3>Supervisor de Suporte I<small>One Internet Group S.A. · antes técnico de informática e suporte</small></h3><ul><li>Comecei no atendimento, mapeei falhas nos processos e fui promovido à liderança.</li><li>Criei um software para treinar os atendentes novos.</li><li>Operava dois backoffices em paralelo, com acesso N3, e resolvia ocorrências direto com o fornecedor, em inglês.</li><li>Desenvolvi a plataforma de vídeos de treinamento e o app de escalas e folgas.</li></ul></div></div>
+    <div class="xi"><span class="when">2020 →</span><div><h3>Faculdade e primeiros sistemas<small>Projetos de extensão e por conta própria</small></h3><ul><li>Sistema de biblioteca completo para uma escola.</li><li>App para controlar o uso de projetores e equipamentos entre professores.</li><li>Controle de entrada e saída de pessoas para um mercado da cidade.</li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="contato"><div class="w ct">
+  <h2>Vamos<br>trabalhar<br><span>juntos.</span></h2>
+  <div><p class="mono" style="margin-bottom:18px">Aberto a vagas remotas e em Parnaíba · resposta em até 1 dia útil</p>
+  <div class="cl"><a href="mailto:georgepxto@gmail.com"><span>e-mail</span><b>georgepxto@gmail.com</b><i>↗</i></a><a href="https://www.linkedin.com/in/george-peixoto-196749293/" target="_blank" rel="noopener"><span>linkedin</span><b>in/george-peixoto</b><i>↗</i></a><a href="https://github.com/georgepxto" target="_blank" rel="noopener"><span>github</span><b>georgepxto</b><i>↗</i></a><a href="https://wa.me/5586994767818?text=Ol%C3%A1%2C%20George!%20Vi%20o%20seu%20perfil%20de%20dev." target="_blank" rel="noopener"><span>whatsapp</span><b>(86) 99476-7818</b><i>↗</i></a></div></div>
+</div></section>
+
+<footer class="ft"><div class="w ft-row"><span class="mono">© 2026 George Peixoto · <a href="/">versão para empresas</a></span><span class="mono">feito com Astro · hospedado na Vercel</span></div>
+<div class="giant" id="giant" aria-hidden="true"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef"/></svg><span class="wd"><span>P</span><span>E</span><span>I</span><span>X</span><span>O</span><span>T</span><span>O</span></span></div></footer>
+
+<script is:inline>{
+const nav=document.getElementById('nav'),pill=document.getElementById('pill'),links=[...document.querySelectorAll('#links a')],prog=document.getElementById('prog');
+const ids=links.map(a=>a.getAttribute('href').slice(1));let active=null;
+function place(a){if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px'}
+function setActive(id){active=id;links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));document.querySelectorAll('.card li a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+id));place(links.find(a=>a.classList.contains('act')))}
+function onScroll(){const y=scrollY;nav.classList.toggle('on',y>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.setProperty('--p',Math.min(1,y/Math.max(1,innerHeight*.8)));
+  let cur=null;for(const id of ids){const el=document.getElementById(id);if(el.getBoundingClientRect().top<innerHeight*.45)cur=id}
+  if(cur!==active)setActive(cur)}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>place(links.find(a=>a.classList.contains('act'))));
+/* a pílula também acompanha o mouse e volta pra seção ativa */
+links.forEach(a=>a.addEventListener('mouseenter',()=>{pill.style.opacity=.18;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px';if(a.classList.contains('act'))pill.style.opacity=1}));
+document.getElementById('links').addEventListener('mouseleave',()=>place(links.find(a=>a.classList.contains('act'))));
+/* a largura da barra muda na transição: reposiciona a pílula durante ela */
+nav.querySelector('.bar').addEventListener('transitionend',()=>place(links.find(a=>a.classList.contains('act'))));
+/* menu do celular */
+const mbtn=document.getElementById('mbtn');
+function toggle(o){nav.classList.toggle('open',o);mbtn.setAttribute('aria-expanded',o)}
+mbtn.addEventListener('click',()=>toggle(!nav.classList.contains('open')));
+document.querySelectorAll('.card a').forEach(a=>a.addEventListener('click',()=>toggle(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
+addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))toggle(false)});
+onScroll();
+}</script>
+<script is:inline>{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* terminal */
+const lines=[['p','~/george $ '],['','cat perfil.json\n'],['','{\n'],['k','  "nome"'],['',': '],['s','"George Peixoto"'],['',',\n'],['k','  "funcao"'],['',': '],['s','"Desenvolvedor full stack"'],['',',\n'],['k','  "base"'],['',': '],['s','"Parnaíba, PI · remoto"'],['',',\n'],['k','  "stack"'],['',': ['],['s','"React"'],['',', '],['s','"TypeScript"'],['',', '],['s','"Node.js"'],['',', '],['s','"NestJS"'],['','],\n'],['k','  "programa_desde"'],['',': '],['n','2020'],['',',\n'],['k','  "aberto_a_vagas"'],['',': '],['n','true'],['','\n}\n'],['p','~/george $ ']];
+const tp=document.getElementById('tp');
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const full=()=>lines.map(([c,t])=>c?`<span class="${c}">${esc(t)}</span>`:esc(t)).join('');
+if(RM){tp.innerHTML=full()+'<span class="caret"></span>'}else{let i=0,j=0,out='';const step=()=>{if(i>=lines.length){tp.innerHTML=out+'<span class="caret"></span>';return}const [c,t]=lines[i];j++;const part=esc(t.slice(0,j));tp.innerHTML=out+(c?`<span class="${c}">${part}</span>`:part)+'<span class="caret"></span>';if(j>=t.length){out+=c?`<span class="${c}">${esc(t)}</span>`:esc(t);i++;j=0;setTimeout(step,i===2?380:18)}else setTimeout(step,i===1?55:14)};setTimeout(step,500)}
+/* foto do projeto segue o cursor */
+const pk=document.getElementById('peek'),pi=document.getElementById('peekimg');
+document.querySelectorAll('.pr').forEach(r=>{r.addEventListener('mouseenter',()=>{pi.src=r.dataset.img;pk.classList.add('on')});r.addEventListener('mouseleave',()=>pk.classList.remove('on'))});
+addEventListener('pointermove',e=>{pk.style.left=(e.clientX+190)+'px';pk.style.top=e.clientY+'px'},{passive:true});
+/* letras da marca */
+const gi=document.getElementById('giant'),L=[...gi.querySelectorAll('.wd span')];
+if(!RM){gi.addEventListener('pointermove',e=>L.forEach(s=>{const r=s.getBoundingClientRect(),k=Math.max(0,1-Math.abs(e.clientX-(r.left+r.width/2))/220);s.style.transform=`translateY(${-k*18}%)`;s.style.color=k>.55?'#22c06a':''}));gi.addEventListener('pointerleave',()=>L.forEach(s=>{s.style.transform='';s.style.color=''}))}
+}</script>
+
+  </body>
+</html>
