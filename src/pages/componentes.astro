@@ -62,7 +62,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-d
 .brand{display:flex;align-items:center;gap:12px;white-space:nowrap}
 .mark{flex:none;width:44px;height:44px;display:grid;place-items:center}
 .mark svg{display:block;width:28px;height:28px;overflow:visible}
-.mark rect{transform-box:fill-box;transform-origin:center}
+.mark rect{transform-box:view-box}
 @keyframes px{0%{transform:scale(1)}40%{transform:scale(.2);opacity:.2}100%{transform:scale(1);opacity:1}}
 .nav.on .mark rect,.brand:hover .mark rect{animation:px .55s cubic-bezier(.34,1.45,.64,1) both;animation-delay:var(--d)}
 .nav.on .brand:hover .mark rect{animation-name:px2}
@@ -245,7 +245,7 @@ h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}a{color:inherit;text-d
 .how p{margin-top:8px;color:var(--mu);font-size:15px}
 @media(max-width:1000px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.chg,.how{grid-template-columns:minmax(0,1fr)}.cgrid{grid-template-columns:minmax(0,1fr)}.chero{padding-top:120px}}
-#nav.instant,#nav.instant *{transition:none!important;animation:none!important}</style>
+#nav.instant,#nav.instant *{transition:none!important;animation:none!important}.nav.open .mark rect{animation:none}</style>
     <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -257,7 +257,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
   <body>
 <header class="nav instant" id="nav">
   <div class="bar">
-    <a class="brand" href="/dev" aria-label="George Peixoto, perfil de dev"><span class="mark"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:160ms"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:200ms"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:240ms"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a" style="--d:280ms"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:200ms"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:240ms"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:280ms"/></svg></span><span class="name"><b>George Peixoto</b><small>Desenvolvedor full stack</small></span></a>
+    <a class="brand" href="/dev" aria-label="George Peixoto, perfil de dev"><span class="mark"><svg viewBox="12 12 78 78" aria-hidden="true"><rect x="28" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms;transform-origin:35px 19px"/><rect x="44" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms;transform-origin:51px 19px"/><rect x="60" y="12" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms;transform-origin:67px 19px"/><rect x="12" y="28" width="14" height="14" rx="2" fill="#eef2ef" style="--d:40ms;transform-origin:19px 35px"/><rect x="12" y="44" width="14" height="14" rx="2" fill="#eef2ef" style="--d:80ms;transform-origin:19px 51px"/><rect x="44" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:160ms;transform-origin:51px 51px"/><rect x="60" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:200ms;transform-origin:67px 51px"/><rect x="76" y="44" width="14" height="14" rx="2" fill="#22c06a" style="--d:240ms;transform-origin:83px 51px"/><rect x="12" y="60" width="14" height="14" rx="2" fill="#eef2ef" style="--d:120ms;transform-origin:19px 67px"/><rect x="76" y="60" width="14" height="14" rx="2" fill="#22c06a" style="--d:280ms;transform-origin:83px 67px"/><rect x="28" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:200ms;transform-origin:35px 83px"/><rect x="44" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:240ms;transform-origin:51px 83px"/><rect x="60" y="76" width="14" height="14" rx="2" fill="#eef2ef" style="--d:280ms;transform-origin:67px 83px"/></svg></span><span class="name"><b>George Peixoto</b><small>Desenvolvedor full stack</small></span></a>
     <nav class="links" id="links" aria-label="Seções"><span class="pill" id="pill"></span><a href="#lista">Componentes</a><a href="#como">Como funciona</a></nav>
     <a class="cta" href="https://github.com/georgepxto/web-components" target="_blank" rel="noopener">Ver no GitHub ↗</a>
     <button class="mbtn" id="mbtn" aria-expanded="false" aria-controls="card">Menu<span class="burger" aria-hidden="true"><i></i><i></i></span></button>
