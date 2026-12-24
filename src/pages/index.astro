@@ -3,6 +3,9 @@
 // A versão anterior (portfólio de dev) ficou na branch portfolio-dev.
 import { getImage } from 'astro:assets';
 import photoSrc from '../assets/photo.jpeg';
+import modeloAcademiaSrc from '../assets/modelos/academia.jpg';
+import modeloEscolaSrc from '../assets/modelos/escola.jpg';
+import modeloClinicaSrc from '../assets/modelos/clinica.jpg';
 import oticasSrc from '../assets/projects/oticas-popular.jpg';
 import verasSrc from '../assets/projects/veras-clin.jpg';
 import lunnaSrc from '../assets/projects/lunna-pijama.png';
@@ -28,6 +31,9 @@ const img = {
   hedge: await webp(hedgeSrc, 900),
   takeone: await webp(takeoneSrc, 900),
   videos: await webp(videosSrc, 900),
+  modeloAcademia: await webp(modeloAcademiaSrc, 900),
+  modeloEscola: await webp(modeloEscolaSrc, 900),
+  modeloClinica: await webp(modeloClinicaSrc, 900),
   photo: await webp(photoSrc, 256),
   photoLg: await webp(photoSrc, 720),
 };
@@ -541,6 +547,12 @@ section{padding:clamp(72px,9vw,128px) 0}
       </article>
     </div>
 
+    <div class="sys-h rv"><div><p class="tag">Modelos por ramo</p><h3 style="margin-top:12px">Pontos de partida para o seu negócio.</h3></div><a class="lk g" data-wa="Olá, George! Vi os modelos no seu site e quero um site parecido para o meu negócio." href="#contato">Quero um parecido →</a></div>
+    <div class="sys">
+      <article class="sc rv"><div class="im"><img src={img.modeloAcademia} alt="Modelo de site para academia" loading="lazy"></div><div class="t"><b>Academia</b><small>Musculação e aulas coletivas</small><p>Unidades, modalidades, horários e planos, com matrícula direto pelo WhatsApp da unidade escolhida.</p></div></article>
+      <article class="sc rv"><div class="im"><img src={img.modeloEscola} alt="Modelo de site para escola" loading="lazy"></div><div class="t"><b>Escola</b><small>Educação infantil e fundamental</small><p>Turmas, programas e projetos, com a visita agendada e a mensagem pronta para a secretaria.</p></div></article>
+      <article class="sc rv"><div class="im"><img src={img.modeloClinica} alt="Modelo de site para clínica de exames" loading="lazy"></div><div class="t"><b>Clínica de exames</b><small>Diagnóstico por imagem</small><p>Exames, preparo, convênios e envio do pedido médico pelo WhatsApp, com página de resultado.</p></div></article>
+    </div>
     <div class="sys-h rv"><div><p class="tag">Sistemas sob medida</p><h3 style="margin-top:12px">Quando a planilha e o WhatsApp não dão mais conta.</h3></div><a class="lk g" data-wa="Olá, George! Preciso de um sistema sob medida para a minha empresa." href="#contato">Falar sobre um sistema →</a></div>
     <div class="sys">
       <article class="sc rv"><div class="im"><img src={img.escalas} alt="Painel do sistema de escalas e folgas" loading="lazy"></div><div class="t"><b>Escalas e folgas</b><small>App de RH</small><p>Substituiu a planilha mensal enviada pelo WhatsApp. Cada colaborador vê o seu mês e pede folga pelo app.</p></div></article>
