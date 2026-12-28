@@ -485,7 +485,7 @@ body::after{content:'';position:fixed;inset:-50%;z-index:9990;pointer-events:non
 .mbar a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:var(--g);color:#04170c;font:700 14.5px Inter,sans-serif;white-space:nowrap;text-decoration:none}
 .mbar a svg{width:18px;height:18px}
 @media(max-width:760px){.mbar{display:flex}.wa-fab,.fab,a.wa-float{display:none!important}}
-</style>
+/* topo com um botão só: o da navbar e o flutuante aparecem depois do topo */.tn-cta{transition:background .3s,height .6s var(--ease),opacity .35s,transform .45s var(--ease)!important}.tn:not(.on) .tn-cta{opacity:0;transform:translateY(-8px);pointer-events:none}.fab{transition:transform .45s var(--ease),opacity .35s!important}html:not(.past) .fab{opacity:0;transform:translateY(24px);pointer-events:none}</style>
   <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -517,7 +517,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
     <div>
       <h1>Seu cliente<br>procura.<br><span>Acha você.</span></h1>
       <p class="th-s">Um site próprio, feito do zero para a sua empresa e pronto pra receber contato.</p>
-      <div class="th-row"><a class="th-btn" data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato">Pedir orçamento ↗</a><a class="th-lnk" href="#trabalhos">Ver trabalhos</a></div>
+      <div class="th-row"><a class="th-btn" data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato">Pedir orçamento ↗</a></div>
       <div class="th-by"><img src={img.photo} alt="Foto de George Peixoto"><div><b>George Peixoto</b><small>Desenvolvedor web · Parnaíba, PI</small></div></div>
     </div>
     <div class="th-fan"><figure class="th-sh th-s3"><img src={img.lunna} alt="Site da Lunna Pijama"><figcaption>lunnapijama.com.br</figcaption></figure><figure class="th-sh th-s2"><img src={img.veras} alt="Site do Dr. José Veras"><figcaption>verasclin.com.br</figcaption></figure><figure class="th-sh th-s1"><img src={img.oticas} alt="Site da Óticas Popular"><figcaption>oticaspopular.com</figcaption></figure></div>
@@ -819,7 +819,7 @@ build();
 
 <div class="mbar" id="mbar"><p>Quer um site pro seu negócio?<small>Resposta em até 1 dia útil</small></p><a data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa"/></svg>Orçamento</a></div>
 <script is:inline>{const m=document.getElementById('mbar'),hero=document.getElementById('topo'),fin=document.getElementById('contato');
-const up=()=>{const h=hero.getBoundingClientRect().bottom<80,f=fin.getBoundingClientRect().top<innerHeight*.9;m.classList.toggle('on',h&&!f)};addEventListener('scroll',up,{passive:true});up();
+const up=()=>{const h=hero.getBoundingClientRect().bottom<80,f=fin.getBoundingClientRect().top<innerHeight*.9;m.classList.toggle('on',h&&!f);document.documentElement.classList.toggle('past',h)};addEventListener('scroll',up,{passive:true});up();
 const a=m.querySelector('a');a.href='https://wa.me/5586994767818?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'}</script><script is:inline>{
 /* conta os cliques no WhatsApp por lugar da página (Vercel Web Analytics, eventos personalizados) */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"]');if(!a||!window.va)return;const box=a.closest('#mbar')?'barra-celular':a.closest('.fab')?'botao-flutuante':a.closest('#nav')?'navbar':(a.closest('section[id],footer')||{}).id||'rodape';window.va('event',{name:'WhatsApp',data:{local:box,pagina:location.pathname}})},{capture:true});
