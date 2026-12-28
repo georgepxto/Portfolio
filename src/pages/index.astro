@@ -48,7 +48,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#0b0d0c" />
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -485,7 +485,26 @@ body::after{content:'';position:fixed;inset:-50%;z-index:9990;pointer-events:non
 .mbar a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 18px;border-radius:12px;background:var(--g);color:#04170c;font:700 14.5px Inter,sans-serif;white-space:nowrap;text-decoration:none}
 .mbar a svg{width:18px;height:18px}
 @media(max-width:760px){.mbar{display:flex}.wa-fab,.fab,a.wa-float{display:none!important}}
-/* topo com um botão só: o da navbar e o flutuante aparecem depois do topo */.tn-cta{transition:background .3s,height .6s var(--ease),opacity .35s,transform .45s var(--ease)!important}.tn:not(.on) .tn-cta{opacity:0;transform:translateY(-8px);pointer-events:none}.fab{transition:transform .45s var(--ease),opacity .35s!important}html:not(.past) .fab{opacity:0;transform:translateY(24px);pointer-events:none}</style>
+/* topo com um botão só: o da navbar e o flutuante aparecem depois do topo */.tn-cta{transition:background .3s,height .6s var(--ease),opacity .35s,transform .45s var(--ease)!important}.tn:not(.on) .tn-cta{opacity:0;transform:translateY(-8px);pointer-events:none}.fab{transition:transform .45s var(--ease),opacity .35s!important}html:not(.past) .fab{opacity:0;transform:translateY(24px);pointer-events:none}/* celular: telas de celular no lugar das janelas pequenas de navegador */
+.m-only{display:none}
+.phone{margin:0;border-radius:34px;padding:7px;background:#0b0d0c;border:1px solid #2a332e;box-shadow:0 30px 60px -24px rgba(0,0,0,.75)}
+.phone img{display:block;width:100%;aspect-ratio:390/800;object-fit:cover;object-position:top;border-radius:28px}
+@media(max-width:760px){
+ .th-fan{display:none!important}
+ .phones{display:block;position:relative;width:100%;height:470px;margin:0 auto;max-width:360px}
+ .phones .phone{position:absolute;top:0;width:58%}
+ .phones .p1{left:21%;z-index:3;top:18px}
+ .phones .p2{right:-2%;z-index:2;transform:rotate(7deg) scale(.86);top:40px;filter:brightness(.7)}
+ .phones .p3{left:-2%;z-index:1;transform:rotate(-7deg) scale(.86);top:40px;filter:brightness(.7)}
+ .case .browser{display:none!important}
+ .case-ph{display:block;width:min(250px,72%);margin:4px auto 6px}
+ .sc .im:has(picture){aspect-ratio:4/5}
+ .sc .im picture img{object-position:top center}
+}
+/* barra do celular: totalmente oculta até aparecer, e acima da barra do Safari */
+.mbar{bottom:max(10px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.34,1.3,.64,1),opacity .3s,visibility 0s linear .5s}
+.mbar.on{opacity:1;visibility:visible;transition:transform .5s cubic-bezier(.34,1.3,.64,1),opacity .3s,visibility 0s}
+</style>
   <script is:inline>try{if(sessionStorage.getItem('pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
 <style is:inline>
 html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0d0c}
@@ -520,7 +539,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
       <div class="th-row"><a class="th-btn" data-wa="Olá, George! Vim pelo seu site e quero um orçamento." href="#contato">Pedir orçamento ↗</a></div>
       <div class="th-by"><img src={img.photo} alt="Foto de George Peixoto"><div><b>George Peixoto</b><small>Desenvolvedor web · Parnaíba, PI</small></div></div>
     </div>
-    <div class="th-fan"><figure class="th-sh th-s3"><img src={img.lunna} alt="Site da Lunna Pijama"><figcaption>lunnapijama.com.br</figcaption></figure><figure class="th-sh th-s2"><img src={img.veras} alt="Site do Dr. José Veras"><figcaption>verasclin.com.br</figcaption></figure><figure class="th-sh th-s1"><img src={img.oticas} alt="Site da Óticas Popular"><figcaption>oticaspopular.com</figcaption></figure></div>
+    <div class="phones m-only" aria-hidden="true"><figure class="phone p3"><img src="/mobile/m-lunna.webp" alt="" width="600" height="1299"></figure><figure class="phone p2"><img src="/mobile/m-veras.webp" alt="" width="600" height="1299"></figure><figure class="phone p1"><img src="/mobile/m-oticas.webp" alt="" width="600" height="1299"></figure></div><div class="th-fan"><figure class="th-sh th-s3"><img src={img.lunna} alt="Site da Lunna Pijama"><figcaption>lunnapijama.com.br</figcaption></figure><figure class="th-sh th-s2"><img src={img.veras} alt="Site do Dr. José Veras"><figcaption>verasclin.com.br</figcaption></figure><figure class="th-sh th-s1"><img src={img.oticas} alt="Site da Óticas Popular"><figcaption>oticaspopular.com</figcaption></figure></div>
   </div>
   <div class="th-stat"><span><b>03</b>sites de clientes no ar</span><span><b>08</b>projetos entregues</span><span><b>1 dia</b>para responder</span></div>
 </section>
@@ -552,7 +571,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
     <div class="head rv"><div><p class="tag">Trabalhos</p><h2 class="h2 disp">Sites que já estão no ar.</h2></div><p class="lead">Cada projeto partiu da identidade do cliente e foi feito para uma coisa: levar quem chega até a conversa ou até a compra.</p></div>
     <div class="feat">
       <article class="case rv">
-        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">oticaspopular.com</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.oticas} alt="Página inicial do site da Óticas Popular" loading="lazy"></div></div>
+        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">oticaspopular.com</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.oticas} alt="Página inicial do site da Óticas Popular" loading="lazy"></div></div><figure class="phone m-only case-ph"><img src="/mobile/m-oticas.webp" alt="Site no celular" loading="lazy" width="600" height="1299"></figure>
         <div>
           <p class="kind">Loja online · Parnaíba, PI</p>
           <h3>Óticas Popular</h3>
@@ -562,7 +581,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
         </div>
       </article>
       <article class="case rv">
-        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">verasclin.com.br</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.veras} alt="Site do Dr. José Veras" loading="lazy"></div></div>
+        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">verasclin.com.br</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.veras} alt="Site do Dr. José Veras" loading="lazy"></div></div><figure class="phone m-only case-ph"><img src="/mobile/m-veras.webp" alt="Site no celular" loading="lazy" width="600" height="1299"></figure>
         <div>
           <p class="kind">Consultório odontológico · Parnaíba, PI</p>
           <h3>Dr. José Veras</h3>
@@ -572,7 +591,7 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
         </div>
       </article>
       <article class="case rv">
-        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">lunnapijama.com.br</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.lunna} alt="Site da Lunna Pijama" loading="lazy"></div></div>
+        <div class="browser"><div class="bbar"><span class="bdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="burl">lunnapijama.com.br</span><span style="width:44px"></span></div><div class="bscreen"><img src={img.lunna} alt="Site da Lunna Pijama" loading="lazy"></div></div><figure class="phone m-only case-ph"><img src="/mobile/m-lunna.webp" alt="Site no celular" loading="lazy" width="600" height="1299"></figure>
         <div>
           <p class="kind">Loja de pijamas · Teresina, PI</p>
           <h3>Lunna Pijama</h3>
@@ -585,9 +604,9 @@ html.pt-in::after{content:'';position:fixed;inset:0;z-index:9998;background:#0b0
 
     <div class="sys-h rv"><div><p class="tag">Modelos por ramo</p><h3 style="margin-top:12px">Pontos de partida para o seu negócio.</h3></div><a class="lk g" data-wa="Olá, George! Vi os modelos no seu site e quero um site parecido para o meu negócio." href="#contato">Quero um parecido →</a></div>
     <div class="sys">
-      <article class="sc rv"><div class="im"><img src={img.modeloAcademia} alt="Modelo de site para academia" loading="lazy"></div><div class="t"><b>Academia</b><small>Musculação e aulas coletivas</small><p>Unidades, modalidades, horários e planos, com matrícula direto pelo WhatsApp da unidade escolhida.</p></div></article>
-      <article class="sc rv"><div class="im"><img src={img.modeloEscola} alt="Modelo de site para escola" loading="lazy"></div><div class="t"><b>Escola</b><small>Educação infantil e fundamental</small><p>Turmas, programas e projetos, com a visita agendada e a mensagem pronta para a secretaria.</p></div></article>
-      <article class="sc rv"><div class="im"><img src={img.modeloClinica} alt="Modelo de site para clínica de exames" loading="lazy"></div><div class="t"><b>Clínica de exames</b><small>Diagnóstico por imagem</small><p>Exames, preparo, convênios e envio do pedido médico pelo WhatsApp, com página de resultado.</p></div></article>
+      <article class="sc rv"><div class="im"><picture><source media="(max-width:760px)" srcset="/mobile/m-modelo-academia.webp"><img src={img.modeloAcademia} alt="Modelo de site para academia" loading="lazy"></picture></div><div class="t"><b>Academia</b><small>Musculação e aulas coletivas</small><p>Unidades, modalidades, horários e planos, com matrícula direto pelo WhatsApp da unidade escolhida.</p></div></article>
+      <article class="sc rv"><div class="im"><picture><source media="(max-width:760px)" srcset="/mobile/m-modelo-escola.webp"><img src={img.modeloEscola} alt="Modelo de site para escola" loading="lazy"></picture></div><div class="t"><b>Escola</b><small>Educação infantil e fundamental</small><p>Turmas, programas e projetos, com a visita agendada e a mensagem pronta para a secretaria.</p></div></article>
+      <article class="sc rv"><div class="im"><picture><source media="(max-width:760px)" srcset="/mobile/m-modelo-clinica.webp"><img src={img.modeloClinica} alt="Modelo de site para clínica de exames" loading="lazy"></picture></div><div class="t"><b>Clínica de exames</b><small>Diagnóstico por imagem</small><p>Exames, preparo, convênios e envio do pedido médico pelo WhatsApp, com página de resultado.</p></div></article>
     </div>
     <div class="sys-h rv"><div><p class="tag">Sistemas sob medida</p><h3 style="margin-top:12px">Quando a planilha e o WhatsApp não dão mais conta.</h3></div><a class="lk g" data-wa="Olá, George! Preciso de um sistema sob medida para a minha empresa." href="#contato">Falar sobre um sistema →</a></div>
     <div class="sys">
