@@ -352,5 +352,37 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
 }</script>
 
 
-  </body>
+  <style is:inline>
+/* barra de rolagem com checkpoints: cápsula de vidro à direita, um ponto por seção e o G em pixels marcando onde você está */
+@media (pointer:fine){html{scrollbar-width:none}html::-webkit-scrollbar{display:none}}
+.sb{position:fixed;top:50%;right:14px;z-index:60;transform:translateY(-50%);display:none;opacity:.5;transition:opacity .5s}
+@media (pointer:fine){.sb{display:block}}
+.sb:hover,.sb.act{opacity:1}
+.sb-cap{position:relative;display:flex;justify-content:center;width:14px;height:min(52vh,30rem);border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(16,20,18,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px -12px rgba(0,0,0,.6)}
+.sb-tr{position:relative;margin:10px 0;width:2px;border-radius:2px;background:rgba(238,242,239,.14);cursor:pointer}
+.sb-fl{position:absolute;inset:0;transform-origin:top;transform:scaleY(0);border-radius:2px;background:#22c06a}
+.sb-m{position:absolute;left:50%;width:18px;height:18px;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;padding:0;background:none;cursor:pointer}
+.sb-m i{width:5px;height:5px;border-radius:50%;background:rgba(238,242,239,.35);transition:background .3s,transform .3s}
+.sb-m.done i{background:#22c06a}
+.sb-m:hover i{transform:scale(1.6)}
+.sb-m span{position:absolute;right:26px;top:50%;transform:translate(6px,-50%);padding:5px 11px;border-radius:999px;background:rgba(16,20,18,.92);border:1px solid #27312c;font:500 11.5px Inter,system-ui,sans-serif;color:#eef2ef;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .3s}
+.sb-m:hover span,.sb-m.cur.show span{opacity:1;transform:translate(0,-50%)}
+.sb-g{position:absolute;left:50%;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}
+.sb-g i{display:block;width:10px;height:10px;margin:4px auto;border-radius:2px;background:#22c06a;box-shadow:0 0 0 4px rgba(34,192,106,.2)}
+</style>
+<div class="sb" id="sb" aria-hidden="true" data-sections='[["topo", "Início"], ["lista", "Componentes"], ["como", "Como funciona"]]'><div class="sb-cap"><div class="sb-tr" id="sbtr"><div class="sb-fl" id="sbfl"></div><div class="sb-g" id="sbg"><i></i></div></div></div></div>
+<script is:inline>{
+const sb=document.getElementById('sb'),tr=document.getElementById('sbtr'),fl=document.getElementById('sbfl'),g=document.getElementById('sbg');
+const S=JSON.parse(sb.dataset.sections||'[]');let marks=[],tm;
+const max=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+function build(){tr.querySelectorAll('.sb-m').forEach(m=>m.remove());marks=S.map(([id,label])=>{const el=document.getElementById(id);if(!el)return null;const b=document.createElement('button');b.className='sb-m';b.type='button';b.tabIndex=-1;b.innerHTML='<i></i><span>'+label+'</span>';b.onclick=()=>scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(id==='topo'?0:80)),behavior:'smooth'});tr.appendChild(b);return {b,el}}).filter(Boolean);place()}
+function place(){const m=max();marks.forEach(o=>{const y=Math.min(1,Math.max(0,(o.el.getBoundingClientRect().top+scrollY-(o.el.id==='topo'?0:80))/m));o.y=y;o.b.style.top=(y*100)+'%'});upd()}
+function upd(){const p=Math.min(1,Math.max(0,scrollY/max()));fl.style.transform='scaleY('+p+')';g.style.transform='translateY('+(p*tr.clientHeight)+'px)';let cur=0;marks.forEach((o,i)=>{if(p+0.002>=o.y)cur=i});marks.forEach((o,i)=>{o.b.classList.toggle('done',i<=cur);o.b.classList.toggle('cur',i===cur)})}
+addEventListener('scroll',()=>{upd();sb.classList.add('act');marks.forEach(o=>o.b.classList.toggle('show',o.b.classList.contains('cur')));clearTimeout(tm);tm=setTimeout(()=>{sb.classList.remove('act');marks.forEach(o=>o.b.classList.remove('show'))},900)},{passive:true});
+addEventListener('resize',place);addEventListener('load',place);
+tr.addEventListener('click',e=>{if(e.target.closest('.sb-m'))return;const r=tr.getBoundingClientRect();scrollTo({top:(e.clientY-r.top)/r.height*max(),behavior:'smooth'})});
+build();
+}</script>
+
+</body>
 </html>
